@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Controlled 1:1 Unitree~G1 Comparison: Ascend 950PR x1 (1650 MHz) vs.\ NVIDIA GB10 (Identical SHA-256 Frozen Tasks; ms, Dur in s)}
+\label{tab:g1_npu_vs_cuda}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\begin{tabular}{@{}ll|c|ccc|cc@{}}
+\toprule
+\textbf{Suite} & \textbf{Arm} & \textbf{Verified} & \textbf{Mean} & \textbf{$p_{50}$} & \textbf{$p_{95}$} & \textbf{Dur (s)} & \textbf{Ratio (Mean)} \\
+\midrule
+G1-29 & NPU Baseline & $18/32$ & $555.054$ & --- & --- & --- & --- \\
+G1-29 & NPU Control (Triton 3.6) & $18/32$ & $477.829$ & --- & --- & --- & --- \\
+G1-29 & \textbf{NPU \AscendMotion{}\textsc{-Cert+}} & $18/32$ & $\mathbf{247.912}$ & $138.335$ & $642.801$ & $1.2333$ & 1.23$\times$ \\
+G1-29 & CUDA (NVIDIA GB10) & $17/32$ & $202.309$ & $138.555$ & $532.375$ & $1.2389$ & $1.00\times$ \\
+\midrule
+G1-49 & NPU Baseline & $21/24$ & $1236.446$ & --- & --- & --- & --- \\
+G1-49 & NPU Control (Triton 3.6) & $19/24$ & $1413.645$ & --- & --- & --- & --- \\
+G1-49 & \textbf{NPU \AscendMotion{}\textsc{-Cert+}} & $21/24$ & $\mathbf{531.849}$ & $109.155$ & $2288.386$ & $3.0896$ & 0.74$\times$ \\
+G1-49 & CUDA (NVIDIA GB10) & $20/24$ & $716.591$ & $145.813$ & $2028.520$ & $15.6796$ & $1.00\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

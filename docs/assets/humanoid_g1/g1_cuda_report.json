@@ -1,0 +1,1749 @@
+{
+  "backend": "cuda",
+  "task_sha256": {
+    "g1_29dof_tasks_32.json": "3a8dca1449ff3271c66fc1d6a4031f5578fc5fbab9343557c581c4f6e024e170",
+    "g1_49dof_tasks_24.json": "ee1feb57a07358d7e1fba2dbb692c459f72cf958db161729deb94dd10d70dd01"
+  },
+  "suites": {
+    "ik_single": {
+      "suite": "ik_single",
+      "dof": 29,
+      "device": "NVIDIA GB10",
+      "torch": "2.9.1+cu130",
+      "cuda": "13.0",
+      "dtype": "FP32",
+      "max_attempts": 5,
+      "strict_graph_guard": false,
+      "warmup_graph": {
+        "active": false,
+        "captures": 9,
+        "replays": 155,
+        "fallbacks": 0
+      },
+      "summary": {
+        "calls": 16,
+        "total": 16,
+        "verified_success": 13,
+        "plan_ms": {
+          "n": 16,
+          "mean": 5.1336085625,
+          "p50": 5.3208655,
+          "p95": 8.023894,
+          "max": 8.129782
+        },
+        "planned_duration_s": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 128
+        }
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "plan_ms": 8.129782,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "position_error": 0.1738792508840561,
+          "rotation_error": 0.06916733086109161
+        },
+        {
+          "idx": 1,
+          "plan_ms": 3.07358,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 1.0289356850989861e-06,
+          "rotation_error": 2.7710922267942806e-07
+        },
+        {
+          "idx": 2,
+          "plan_ms": 2.385917,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 1.0937961860690848e-06,
+          "rotation_error": 1.7969877319501393e-07
+        },
+        {
+          "idx": 3,
+          "plan_ms": 7.899974,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 7.028863535651908e-08,
+          "rotation_error": 1.2724085252102668e-07
+        },
+        {
+          "idx": 4,
+          "plan_ms": 2.483485,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 1.1920928955078125e-07,
+          "rotation_error": 1.378842284793791e-07
+        },
+        {
+          "idx": 5,
+          "plan_ms": 7.783398,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 3.199415061772015e-07,
+          "rotation_error": 4.178348262939835e-07
+        },
+        {
+          "idx": 6,
+          "plan_ms": 7.626502,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 2.6987152068613796e-07,
+          "rotation_error": 2.8058647671969084e-07
+        },
+        {
+          "idx": 7,
+          "plan_ms": 7.73551,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "position_error": 0.001378713408485055,
+          "rotation_error": 0.006393748801201582
+        },
+        {
+          "idx": 8,
+          "plan_ms": 7.988598,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 2.731428025981586e-07,
+          "rotation_error": 2.6002373942901613e-07
+        },
+        {
+          "idx": 9,
+          "plan_ms": 7.658823,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "position_error": 0.20701198279857635,
+          "rotation_error": 0.09381095319986343
+        },
+        {
+          "idx": 10,
+          "plan_ms": 2.462749,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 2.5940968839677225e-07,
+          "rotation_error": 1.7943085595106822e-07
+        },
+        {
+          "idx": 11,
+          "plan_ms": 2.339597,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 6.664001972467304e-08,
+          "rotation_error": 1.605843067409296e-07
+        },
+        {
+          "idx": 12,
+          "plan_ms": 2.333549,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 1.1950359635193308e-07,
+          "rotation_error": 2.0667853561917582e-07
+        },
+        {
+          "idx": 13,
+          "plan_ms": 2.332861,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 8.584996180616145e-07,
+          "rotation_error": 2.0142364576258842e-07
+        },
+        {
+          "idx": 14,
+          "plan_ms": 2.335261,
+          "graph": {
+            "captures": 0,
+            "replays": 5,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 1.2287812012345967e-07,
+          "rotation_error": 1.631725723427735e-07
+        },
+        {
+          "idx": 15,
+          "plan_ms": 7.568151,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "position_error": 1.6942823322096956e-06,
+          "rotation_error": 1.928048732224852e-06
+        }
+      ]
+    },
+    "ik_batch": {
+      "suite": "ik_batch",
+      "dof": 29,
+      "device": "NVIDIA GB10",
+      "torch": "2.9.1+cu130",
+      "cuda": "13.0",
+      "dtype": "FP32",
+      "max_attempts": 5,
+      "strict_graph_guard": false,
+      "warmup_graph": {
+        "active": false,
+        "captures": 9,
+        "replays": 82,
+        "fallbacks": 0
+      },
+      "summary": {
+        "calls": 5,
+        "total": 80,
+        "verified_success": 70,
+        "plan_ms": {
+          "n": 5,
+          "mean": 37.903508200000005,
+          "p50": 37.892465,
+          "p95": 37.9457162,
+          "max": 37.946881
+        },
+        "planned_duration_s": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 55
+        }
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "plan_ms": 37.892465,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "verified_success": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "position_error": 0.002614076714962721,
+          "rotation_error": 0.0007383453194051981
+        },
+        {
+          "idx": 1,
+          "plan_ms": 37.946881,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "verified_success": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "position_error": 0.0015854311641305685,
+          "rotation_error": 0.0009155668085440993
+        },
+        {
+          "idx": 2,
+          "plan_ms": 37.880817,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "verified_success": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "position_error": 0.00636339420452714,
+          "rotation_error": 0.00429432513192296
+        },
+        {
+          "idx": 3,
+          "plan_ms": 37.856321,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "verified_success": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "position_error": 0.005334001034498215,
+          "rotation_error": 0.005401368252933025
+        },
+        {
+          "idx": 4,
+          "plan_ms": 37.941057,
+          "graph": {
+            "captures": 0,
+            "replays": 11,
+            "fallbacks": 0
+          },
+          "success": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "verified_success": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "position_error": 0.008787081576883793,
+          "rotation_error": 0.004889668431133032
+        }
+      ]
+    },
+    "plan29": {
+      "suite": "plan29",
+      "dof": 29,
+      "device": "NVIDIA GB10",
+      "torch": "2.9.1+cu130",
+      "cuda": "13.0",
+      "dtype": "FP32",
+      "max_attempts": 5,
+      "strict_graph_guard": false,
+      "warmup_graph": {
+        "active": false,
+        "captures": 23,
+        "replays": 8735,
+        "fallbacks": 0
+      },
+      "summary": {
+        "calls": 32,
+        "total": 32,
+        "verified_success": 17,
+        "plan_ms": {
+          "n": 32,
+          "mean": 202.30868559375,
+          "p50": 138.5549005,
+          "p95": 532.3749646,
+          "max": 632.694908
+        },
+        "planned_duration_s": {
+          "n": 17,
+          "mean": 1.23894373853417,
+          "p50": 1.2267965823411942,
+          "p95": 1.3893796488642691,
+          "max": 1.5336653888225555
+        },
+        "timed_graph": {
+          "captures": 1,
+          "fallbacks": 0,
+          "replays": 8358
+        }
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "plan_ms": 40.293629,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.0922525152564049,
+          "position_error": 6.191719137405016e-08,
+          "rotation_error": 2.0257591870631586e-07
+        },
+        {
+          "idx": 1,
+          "plan_ms": 544.521191,
+          "graph": {
+            "captures": 0,
+            "replays": 832,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 2.98395519848782e-07,
+          "rotation_error": 2.0276651468975615e-07
+        },
+        {
+          "idx": 2,
+          "plan_ms": 205.249008,
+          "graph": {
+            "captures": 0,
+            "replays": 214,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 1.2219861389439757e-07,
+          "rotation_error": 1.413390862126107e-07
+        },
+        {
+          "idx": 3,
+          "plan_ms": 40.122685,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.25673221424222,
+          "position_error": 2.894509862017003e-06,
+          "rotation_error": 3.5517844025889644e-06
+        },
+        {
+          "idx": 4,
+          "plan_ms": 39.708685,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.2267965823411942,
+          "position_error": 6.664001972467304e-08,
+          "rotation_error": 8.566600939730051e-08
+        },
+        {
+          "idx": 5,
+          "plan_ms": 395.497713,
+          "graph": {
+            "captures": 1,
+            "replays": 276,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.3146711234003305,
+          "position_error": 0.004955088719725609,
+          "rotation_error": 1.485537904954981e-05
+        },
+        {
+          "idx": 6,
+          "plan_ms": 35.132189,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.14386735111475,
+          "position_error": 0.0012181089259684086,
+          "rotation_error": 0.0001337266730843112
+        },
+        {
+          "idx": 7,
+          "plan_ms": 47.657996,
+          "graph": {
+            "captures": 0,
+            "replays": 40,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.1735656037926674,
+          "position_error": 3.7490563045139425e-06,
+          "rotation_error": 1.4131696843833197e-05
+        },
+        {
+          "idx": 8,
+          "plan_ms": 35.707101,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.1246271058917046,
+          "position_error": 7.907449912636366e-07,
+          "rotation_error": 1.9998779521301913e-07
+        },
+        {
+          "idx": 9,
+          "plan_ms": 522.437143,
+          "graph": {
+            "captures": 0,
+            "replays": 748,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 1.2338530552824523e-07,
+          "rotation_error": 2.044211555585207e-07
+        },
+        {
+          "idx": 10,
+          "plan_ms": 41.338477,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.2222988940775394,
+          "position_error": 0.003773724427446723,
+          "rotation_error": 0.0025765798054635525
+        },
+        {
+          "idx": 11,
+          "plan_ms": 231.150765,
+          "graph": {
+            "captures": 0,
+            "replays": 312,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 1.5205756653813296e-06,
+          "rotation_error": 1.556494680698961e-06
+        },
+        {
+          "idx": 12,
+          "plan_ms": 336.040326,
+          "graph": {
+            "captures": 0,
+            "replays": 349,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 4.470348358154297e-08,
+          "rotation_error": 8.903616333100217e-08
+        },
+        {
+          "idx": 13,
+          "plan_ms": 452.230827,
+          "graph": {
+            "captures": 0,
+            "replays": 615,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 1.2287812012345967e-07,
+          "rotation_error": 1.770957851476851e-07
+        },
+        {
+          "idx": 14,
+          "plan_ms": 206.683904,
+          "graph": {
+            "captures": 0,
+            "replays": 362,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 0.00202008499763906,
+          "rotation_error": 0.00019298885308671743
+        },
+        {
+          "idx": 15,
+          "plan_ms": 42.799324,
+          "graph": {
+            "captures": 0,
+            "replays": 35,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.324851742014289,
+          "position_error": 0.00010847408702829853,
+          "rotation_error": 0.0002810961741488427
+        },
+        {
+          "idx": 16,
+          "plan_ms": 34.742589,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.3178215809166431,
+          "position_error": 9.149361176241655e-06,
+          "rotation_error": 1.8735426010607625e-07
+        },
+        {
+          "idx": 17,
+          "plan_ms": 396.620848,
+          "graph": {
+            "captures": 0,
+            "replays": 656,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 9.41121925279731e-06,
+          "rotation_error": 2.854263766494114e-05
+        },
+        {
+          "idx": 18,
+          "plan_ms": 286.86028,
+          "graph": {
+            "captures": 0,
+            "replays": 304,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 7.47438434700598e-07,
+          "rotation_error": 9.430221439288289e-07
+        },
+        {
+          "idx": 19,
+          "plan_ms": 40.009501,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.1426038891077042,
+          "position_error": 5.972094641037984e-08,
+          "rotation_error": 1.5649506224235665e-07
+        },
+        {
+          "idx": 20,
+          "plan_ms": 632.694908,
+          "graph": {
+            "captures": 0,
+            "replays": 1055,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 0.003949751611799002,
+          "rotation_error": 0.0014717720914632082
+        },
+        {
+          "idx": 21,
+          "plan_ms": 78.965994,
+          "graph": {
+            "captures": 0,
+            "replays": 50,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.0395009331405163,
+          "position_error": 1.6909083910832123e-07,
+          "rotation_error": 1.5081040771747212e-07
+        },
+        {
+          "idx": 22,
+          "plan_ms": 41.075085,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.3533082138746977,
+          "position_error": 7.300048565639372e-08,
+          "rotation_error": 9.058793182248337e-08
+        },
+        {
+          "idx": 23,
+          "plan_ms": 416.738765,
+          "graph": {
+            "captures": 0,
+            "replays": 672,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 7.862283382564783e-06,
+          "rotation_error": 1.9117283045488875e-07
+        },
+        {
+          "idx": 24,
+          "plan_ms": 285.795991,
+          "graph": {
+            "captures": 0,
+            "replays": 378,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 3.0538294026882795e-07,
+          "rotation_error": 1.9107423554487468e-07
+        },
+        {
+          "idx": 25,
+          "plan_ms": 35.408365,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.3038118034601212,
+          "position_error": 4.198486294626491e-06,
+          "rotation_error": 2.551487341406755e-07
+        },
+        {
+          "idx": 26,
+          "plan_ms": 35.430333,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.2854829132556915,
+          "position_error": 2.4027400513659813e-07,
+          "rotation_error": 1.387610808478712e-07
+        },
+        {
+          "idx": 27,
+          "plan_ms": 198.143807,
+          "graph": {
+            "captures": 0,
+            "replays": 268,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 0.0003601336502470076,
+          "rotation_error": 0.0005556406104005873
+        },
+        {
+          "idx": 28,
+          "plan_ms": 350.247986,
+          "graph": {
+            "captures": 0,
+            "replays": 390,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 4.199511067781714e-07,
+          "rotation_error": 2.764898567875207e-07
+        },
+        {
+          "idx": 29,
+          "plan_ms": 40.749676,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.2061857003718615,
+          "position_error": 6.664001972467304e-08,
+          "rotation_error": 1.9457684174994938e-07
+        },
+        {
+          "idx": 30,
+          "plan_ms": 41.157789,
+          "graph": {
+            "captures": 0,
+            "replays": 30,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.5336653888225555,
+          "position_error": 0.00020410871366038918,
+          "rotation_error": 0.00036599888699129224
+        },
+        {
+          "idx": 31,
+          "plan_ms": 342.665059,
+          "graph": {
+            "captures": 0,
+            "replays": 437,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 2.772777349946409e-07,
+          "rotation_error": 8.661694437250844e-07
+        }
+      ]
+    },
+    "plan49": {
+      "suite": "plan49",
+      "dof": 49,
+      "device": "NVIDIA GB10",
+      "torch": "2.9.1+cu130",
+      "cuda": "13.0",
+      "dtype": "FP32",
+      "max_attempts": 5,
+      "strict_graph_guard": false,
+      "warmup_graph": {
+        "active": false,
+        "captures": 23,
+        "replays": 17320,
+        "fallbacks": 0
+      },
+      "summary": {
+        "calls": 24,
+        "total": 24,
+        "verified_success": 20,
+        "plan_ms": {
+          "n": 24,
+          "mean": 716.590604,
+          "p50": 145.8129295,
+          "p95": 2028.5203745000001,
+          "max": 2300.951369
+        },
+        "planned_duration_s": {
+          "n": 20,
+          "mean": 15.67960723573342,
+          "p50": 17.41918094549328,
+          "p95": 22.307859470229598,
+          "max": 23.156443800777197
+        },
+        "timed_graph": {
+          "captures": 1,
+          "fallbacks": 0,
+          "replays": 16519
+        }
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "plan_ms": 72.899302,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 14.355602953583002,
+          "position_error": 3.1263000437320443e-06,
+          "rotation_error": 7.168204092522501e-07
+        },
+        {
+          "idx": 1,
+          "plan_ms": 131.752366,
+          "graph": {
+            "captures": 0,
+            "replays": 50,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 9.858601866289973,
+          "position_error": 1.4901161193847656e-07,
+          "rotation_error": 1.7419917242023075e-07
+        },
+        {
+          "idx": 2,
+          "plan_ms": 884.65326,
+          "graph": {
+            "captures": 1,
+            "replays": 649,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 20.173307748511434,
+          "position_error": 0.00411621667444706,
+          "rotation_error": 0.0051888651214540005
+        },
+        {
+          "idx": 3,
+          "plan_ms": 73.947367,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 19.64821270108223,
+          "position_error": 6.433436965380679e-07,
+          "rotation_error": 3.015786091964401e-07
+        },
+        {
+          "idx": 4,
+          "plan_ms": 1958.038457,
+          "graph": {
+            "captures": 0,
+            "replays": 2059,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 2.0312228343755123e-07,
+          "rotation_error": 4.966295819031075e-07
+        },
+        {
+          "idx": 5,
+          "plan_ms": 722.004525,
+          "graph": {
+            "captures": 0,
+            "replays": 619,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 21.704137690365314,
+          "position_error": 8.458624165541551e-07,
+          "rotation_error": 3.3509792274344363e-07
+        },
+        {
+          "idx": 6,
+          "plan_ms": 1639.660878,
+          "graph": {
+            "captures": 0,
+            "replays": 1674,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 21.17881417274475,
+          "position_error": 1.884864389012364e-07,
+          "rotation_error": 2.642302376898442e-07
+        },
+        {
+          "idx": 7,
+          "plan_ms": 152.349227,
+          "graph": {
+            "captures": 0,
+            "replays": 55,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 13.840531442314386,
+          "position_error": 5.136039362696465e-07,
+          "rotation_error": 4.3833350105160207e-07
+        },
+        {
+          "idx": 8,
+          "plan_ms": 73.062614,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 16.805921064689755,
+          "position_error": 2.384185791015625e-07,
+          "rotation_error": 1.8217761521555076e-07
+        },
+        {
+          "idx": 9,
+          "plan_ms": 2300.951369,
+          "graph": {
+            "captures": 0,
+            "replays": 2522,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 3.1680303891334916e-07,
+          "rotation_error": 3.6234311551197607e-07
+        },
+        {
+          "idx": 10,
+          "plan_ms": 71.871749,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 18.032440826296806,
+          "position_error": 2.731428025981586e-07,
+          "rotation_error": 3.3741071092663333e-07
+        },
+        {
+          "idx": 11,
+          "plan_ms": 60.277831,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 5.166316324844956,
+          "position_error": 1.6049041562382627e-07,
+          "rotation_error": 3.166526880704623e-07
+        },
+        {
+          "idx": 12,
+          "plan_ms": 143.688699,
+          "graph": {
+            "captures": 0,
+            "replays": 50,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 22.105548726394773,
+          "position_error": 9.904789521897328e-07,
+          "rotation_error": 2.183693226243122e-07
+        },
+        {
+          "idx": 13,
+          "plan_ms": 145.272362,
+          "graph": {
+            "captures": 0,
+            "replays": 50,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 20.25313580222428,
+          "position_error": 2.086162567138672e-07,
+          "rotation_error": 3.880616077367449e-07
+        },
+        {
+          "idx": 14,
+          "plan_ms": 145.920458,
+          "graph": {
+            "captures": 0,
+            "replays": 50,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 14.319108741357923,
+          "position_error": 1.6323404850027146e-07,
+          "rotation_error": 2.1890586765493936e-07
+        },
+        {
+          "idx": 15,
+          "plan_ms": 131.433677,
+          "graph": {
+            "captures": 0,
+            "replays": 50,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 8.909907437860966,
+          "position_error": 7.177349630183016e-07,
+          "rotation_error": 3.4546116012279526e-07
+        },
+        {
+          "idx": 16,
+          "plan_ms": 1548.629661,
+          "graph": {
+            "captures": 0,
+            "replays": 1573,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 20.797584295272827,
+          "position_error": 5.623090828521526e-07,
+          "rotation_error": 3.823764984645095e-07
+        },
+        {
+          "idx": 17,
+          "plan_ms": 1916.651106,
+          "graph": {
+            "captures": 0,
+            "replays": 2002,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 5.413860435510287e-07,
+          "rotation_error": 3.20722335800383e-07
+        },
+        {
+          "idx": 18,
+          "plan_ms": 714.406899,
+          "graph": {
+            "captures": 0,
+            "replays": 617,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 6.867552315816283,
+          "position_error": 1.8070538487791055e-07,
+          "rotation_error": 2.473098561495135e-07
+        },
+        {
+          "idx": 19,
+          "plan_ms": 2016.087739,
+          "graph": {
+            "captures": 0,
+            "replays": 2108,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 22.26319713704288,
+          "position_error": 2.384185791015625e-07,
+          "rotation_error": 1.7813412966916076e-07
+        },
+        {
+          "idx": 20,
+          "plan_ms": 59.696022,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 12.269211940467358,
+          "position_error": 2.4575624024691933e-07,
+          "rotation_error": 2.9174887572480657e-07
+        },
+        {
+          "idx": 21,
+          "plan_ms": 145.705401,
+          "graph": {
+            "captures": 0,
+            "replays": 50,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 23.156443800777197,
+          "position_error": 2.6656007889869215e-07,
+          "rotation_error": 2.5284094817834557e-07
+        },
+        {
+          "idx": 22,
+          "plan_ms": 2030.714369,
+          "graph": {
+            "captures": 0,
+            "replays": 2166,
+            "fallbacks": 0
+          },
+          "success": [
+            false
+          ],
+          "verified_success": [
+            false
+          ],
+          "attempts": 0,
+          "planned_duration_s": null,
+          "position_error": 1.3328003944934608e-07,
+          "rotation_error": 2.158732286261511e-07
+        },
+        {
+          "idx": 23,
+          "plan_ms": 58.499158,
+          "graph": {
+            "captures": 0,
+            "replays": 25,
+            "fallbacks": 0
+          },
+          "success": [
+            true
+          ],
+          "verified_success": [
+            true
+          ],
+          "attempts": 0,
+          "planned_duration_s": 1.8865677267313004,
+          "position_error": 4.308471659442148e-07,
+          "rotation_error": 2.348338909996528e-07
+        }
+      ]
+    }
+  },
+  "device": "NVIDIA GB10"
+}

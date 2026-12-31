@@ -1,0 +1,145 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cannrobo"
+version = "0.1.0"
+description = "cuRobo motion planning on Huawei Ascend NPUs (Ascend C SIMT/SIMD, PyPTO-Pro, NPUGraph) plus CPU and Apple Metal backends"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch>=2.5",
+]
+
+[project.urls]
+Homepage = "https://leedongkun30-arch.github.io/CANNRobo/"
+Repository = "https://github.com/leedongkun30-arch/CANNRobo"
+Mirror = "https://gitcode.com/leedongkun30-arch/CANNRobo"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cannrobo", "cannrobo.*", "ascend_motion", "ascend_motion.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 对齐测试需要 H200 导出的 golden 数据，默认不跑。
+# 显式用 `pytest -m parity` 运行；数据缺失时会硬失败而不是 skip。
+addopts = "-m 'not parity and not e2e'"
+markers = [
+    "parity: 需要 golden 数据的数值对齐测试",
+    "e2e: 需要安装上游 cuRobo 的端到端测试",
+]
+
+# Preserve Triton code generation, explicit FP comparisons and pinned fitter sources.
+[tool.ruff.lint.per-file-ignores]
+"src/ascend_motion/kernels/**" = [
+    "B009", "B023", "BLE001", "F401", "F541", "F841", "I001", "PIE808",
+    "PLR0124", "PLR1711", "PLR1730", "RET501", "RUF059", "S102", "S110",
+    "SIM102", "SIM117", "UP006", "UP034", "UP035", "UP045",
+]
+"src/ascend_motion/lbfgs_kopt/**" = [
+    "BLE001", "C408", "I001", "PIE808", "PLR0124", "PLR0133", "PLR1711",
+    "PLR1730", "RET501", "RUF059", "S110", "SIM114", "UP006", "UP035",
+    "UP037", "UP045",
+]
+"src/ascend_motion/boost/**" = ["PLR0402", "RUF046"]
+"src/ascend_motion/humanoid_g1/adaptive.py" = ["I001", "RUF059", "UP006", "UP035", "UP045"]
+"src/ascend_motion/humanoid_g1/cube.py" = ["BLE001", "F401", "I001", "PERF102", "RUF046", "RUF059", "SIM117", "UP006", "UP035", "UP045"]
+"src/ascend_motion/humanoid_g1/cuboid_ks_hoist.py" = ["PIE808", "SIM102"]
+"src/ascend_motion/humanoid_g1/direct.py" = ["F401", "F841", "I001", "SIM117", "SIM223", "UP018"]
+"src/ascend_motion/humanoid_g1/envelope.py" = ["I001"]
+"src/ascend_motion/humanoid_g1/fk_adapter.py" = ["B023", "C401", "I001", "PERF402", "S102", "SIM114"]
+"src/ascend_motion/humanoid_g1/guard.py" = ["C408", "I001"]
+"src/ascend_motion/humanoid_g1/h4_collision_soa.py" = ["BLE001", "I001", "PIE808"]
+"src/ascend_motion/humanoid_g1/integrated.py" = ["C408", "I001"]
+"src/ascend_motion/humanoid_g1/lbfgs_fused1_dyn.py" = ["PIE808", "PLR0124"]
+"src/ascend_motion/humanoid_g1/opt34_host_prm.py" = ["BLE001", "S102", "S110"]
+"src/ascend_motion/humanoid_g1/opt39_prm_fast.py" = ["I001"]
+"src/ascend_motion/humanoid_g1/p6a_cpp_patch.py" = ["BLE001", "F841", "I001", "RUF059", "SIM117", "UP006", "UP035", "UP045"]
+"src/ascend_motion/humanoid_g1/planner.py" = ["B008", "I001"]
+"src/ascend_motion/humanoid_g1/pose_h1_fused1d.py" = ["PIE808", "PLR0124"]
+"src/ascend_motion/humanoid_g1/profile_h2.py" = ["C408", "F401", "I001"]
+"src/ascend_motion/humanoid_g1/rnea.py" = ["I001", "S102"]
+"src/ascend_motion/humanoid_g1/routes.py" = ["I001"]
+"src/ascend_motion/humanoid_g1/s23_opt40.py" = ["PIE808"]
+"src/ascend_motion/humanoid_g1/solver.py" = ["I001"]
+"src/ascend_motion/humanoid_g1/wave.py" = ["B023", "F401", "F841", "PERF402", "PIE808", "RUF013", "SIM117", "UP006", "UP035"]
+"src/ascend_motion/humanoid_g1/wave4_opt.py" = ["I001", "S102", "UP037"]
+"src/ascend_motion/humanoid_g1/wrench_link_red.py" = ["C408"]
+"src/ascend_motion/phase9/chomp_lean.py" = ["B008", "F841", "PIE808", "PLR0124", "UP006", "UP035"]
+"src/ascend_motion/phase9/deep.py" = ["C408", "I001"]
+"src/ascend_motion/phase9/npu_octree_probe.py" = ["PIE808", "UP045"]
+"src/ascend_motion/phase9/p4b_seedik_pypto.py" = ["I001", "RUF034", "S102"]
+"src/ascend_motion/phase9/p4b_stream_b.py" = ["F841", "I001", "SIM117"]
+"src/ascend_motion/phase9/p5a_host_and_rrt.py" = ["I001"]
+"src/ascend_motion/phase9/p5a_lbfgs_patch.py" = ["I001", "UP045"]
+"src/ascend_motion/phase9/p7b_trajopt_patch.py" = ["BLE001", "I001", "SIM117", "UP006", "UP035"]
+"src/ascend_motion/phase9/p8a_adaptive_patch.py" = ["I001", "RUF059", "UP006", "UP035", "UP045"]
+"src/ascend_motion/phase9/p9b_ops.py" = ["I001"]
+"src/ascend_motion/phase9/phase8_cpp.py" = ["BLE001", "F841", "I001", "RUF059", "SIM117", "UP006", "UP035", "UP045"]
+"src/ascend_motion/phase9/prefetch_direct.py" = ["I001", "SIM117", "SIM223", "UP018"]
+"src/ascend_motion/phase9/ref_ac56.py" = ["I001", "RUF015"]
+"src/ascend_motion/phase9/stream_a_lm_pypto.py" = ["I001", "S102"]
+"src/ascend_motion/phase9/stream_a_patch.py" = ["I001"]
+"src/ascend_motion/phase9/stream_a_timeopt_ac56.py" = ["I001", "RUF015"]
+"src/ascend_motion/phase9/stream_a_timeopt_w3.py" = ["I001", "PIE808", "PLR0124", "PLR1730", "SIM102"]
+"src/ascend_motion/phase9/stream_b_cuboid_kernels.py" = ["I001", "PIE808", "SIM102"]
+"src/ascend_motion/phase9/stream_b_patch.py" = ["I001"]
+"src/ascend_motion/phase9/triton_v2_rnea_fused.py" = ["B023", "F541", "F841", "I001"]
+"src/ascend_motion/phase9/wave_traj.py" = ["BLE001", "I001", "SIM117", "UP006", "UP035"]
+"src/ascend_motion/planner/guard_v2fast.py" = ["FURB167", "I001"]
+"src/ascend_motion/planner/npu_cubeplan.py" = ["F401", "I001", "PERF102", "RUF046", "UP006", "UP035", "UP045"]
+"src/ascend_motion/planner/npu_lipschitz_certifier.py" = ["F401", "F841", "PERF402", "PIE808", "UP006", "UP035"]
+"src/ascend_motion/planner/npu_stage1_ik_algorithms.py" = ["F401", "PIE808", "RUF059"]
+"src/ascend_motion/planner/npu_stage2_algorithms.py" = ["F401", "I001", "RUF059", "UP006", "UP035", "UP045"]
+"src/ascend_motion/planner/npu_stage3_trajopt_algorithms.py" = ["B008", "F401", "PIE808", "PLR0124", "UP006", "UP035"]
+"src/ascend_motion/planner/run_fast_prm_npu.py" = ["C408", "I001"]
+"src/ascend_motion/planner/run_v2fast_stepwise.py" = ["BLE001", "F401", "I001"]
+"src/ascend_motion/planner/v2_host_accel.py" = ["BLE001", "I001", "PLR0124", "PLR1711", "PLR1730", "RET501", "RUF023", "S110", "SIM102", "SIM117"]
+"src/ascend_motion/planner/v2_npu_graph.py" = ["I001", "PIE808", "PLR0124"]
+"src/ascend_motion/planner/v2_stage1_stage2.py" = ["F401", "I001"]
+"src/ascend_motion/planner/v2fast_npu_graph.py" = ["BLE001", "F841", "I001", "PIE808", "PLR0124", "PLR0133", "SIM102", "SIM114", "SIM117"]
+"src/ascend_motion/planner/v2fast_npu_native.py" = ["BLE001", "F401", "I001", "S110", "SIM117"]
+"benchmarks/ascend_motion/bench_humanoid_g1.py" = ["BLE001", "F401", "I001", "PLR0402", "RUF100", "S110"]
+"benchmarks/ascend_motion/eval_iros_cubeplan.py" = ["B023", "BLE001", "F401", "F841", "I001", "RUF046", "RUF059", "SIM102"]
+"benchmarks/ascend_motion/eval_iros_full2590.py" = ["B023", "BLE001", "F401", "I001", "PLR1730", "RUF046"]
+"benchmarks/ascend_motion/eval_iros_hw_and_robots.py" = ["B023", "F401", "F841", "I001", "RUF046", "SIM102"]
+"benchmarks/ascend_motion/eval_iros_realworld_and_spheres.py" = ["F401", "I001", "RUF046"]
+"benchmarks/ascend_motion/evaluations/timeopt_950pr.py" = ["I001", "PLW1510"]
+"benchmarks/ascend_motion/evaluations/timeopt_pose_audit.py" = ["I001"]
+"benchmarks/ascend_motion/exp_unified_ladder.py" = ["B023", "BLE001", "C408", "F401", "F841", "I001", "S110"]
+"benchmarks/ascend_motion/humanoid_g1/bench_g1_cuda_ref.py" = ["B023", "BLE001", "I001", "UP006", "UP035", "UP045"]
+"benchmarks/ascend_motion/humanoid_g1/collect.py" = ["C408", "I001"]
+"benchmarks/ascend_motion/humanoid_g1/compare_npu_vs_cuda.py" = ["UP006", "UP035", "UP045"]
+"benchmarks/ascend_motion/humanoid_g1/finalize.py" = ["C408"]
+"benchmarks/ascend_motion/humanoid_g1/ref/baseline.py" = ["B023", "C408", "F841", "I001", "PLW1510"]
+"benchmarks/ascend_motion/humanoid_g1/ref/baseline_utils.py" = ["C408", "I001"]
+"benchmarks/ascend_motion/humanoid_g1/ref/freeze.py" = ["C408", "I001", "RUF017"]
+"benchmarks/ascend_motion/phase9/check_result.py" = ["I001"]
+"benchmarks/ascend_motion/phase9/run.py" = ["I001"]
+"benchmarks/ascend_motion/phase9/sweep.py" = ["B023", "BLE001", "C408", "I001", "S110"]
+"benchmarks/ascend_motion/rollout/export_trajectories.py" = ["F401", "UP006", "UP035", "UP045"]
+"benchmarks/ascend_motion/rollout/mujoco_rollout_validator.py" = ["RUF046", "RUF100", "SIM114", "UP006", "UP035", "UP045"]
+"src/ascend_motion/verification/proof_kit/compiled_geometry.py" = ["I001"]
+"src/ascend_motion/verification/proof_kit/franka_audit.py" = ["I001"]
+"src/ascend_motion/verification/proof_kit/franka_audit_adaptive.py" = ["I001"]
+"src/ascend_motion/verification/proof_kit/franka_cases.py" = ["I001", "RUF007"]
+"src/ascend_motion/verification/proof_kit/hybrid_common_command_proof.py" = ["I001"]
+"src/ascend_motion/verification/proof_kit/hybrid_public_crossed_service.py" = ["BLE001", "F401", "I001"]
+"src/ascend_motion/verification/proof_kit/hybrid_public_loaded_clock.py" = ["F401", "I001"]
+"src/ascend_motion/verification/proof_kit/native_curve_certificate.py" = ["I001"]
+"src/ascend_motion/verification/proof_kit/timeopt_pose.py" = ["F401", "F841", "I001", "PLC0206", "PLW1510", "RUF059"]
+"src/ascend_motion/verification/proof_kit/timeopt_stock_cuda.py" = ["I001"]

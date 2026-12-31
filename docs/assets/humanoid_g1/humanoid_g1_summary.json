@@ -1,0 +1,536 @@
+{
+  "hardware": "Ascend 950PR x1 (1650 MHz)",
+  "benchmark": "AscendMotion H3 • Unitree G1",
+  "source_sha256": {
+    "g1_baseline_report.json": "1a2d1af6319549fbb70c86438d985250bcc9a39455de1a03ac2bbb2ec833b225",
+    "g1_baseline_xray.json": "9618e1a2984531d760a900ac1996ec3a14c7aeabfba7254ce59e41cf57ab0e16",
+    "g1_optimized_report.json": "6e4f5acdadae9a8a3681e58fc6147233993098489e33b98ed6ee7a7ed768e7fb",
+    "g1_optimized_xray.json": "e3f9f05066307cc41dccd847fe2da0dbd204107234a4260202bf61f94c6a6160",
+    "g1_29dof_tasks_32.json": "3a8dca1449ff3271c66fc1d6a4031f5578fc5fbab9343557c581c4f6e024e170",
+    "g1_49dof_tasks_24.json": "ee1feb57a07358d7e1fba2dbb692c459f72cf958db161729deb94dd10d70dd01",
+    "phase9_summary.json": "2c363365c70bafe2e43008a6a700379ede4a95f9ebfe8dc46526ea6ab00f7457"
+  },
+  "suites": {
+    "plan29": {
+      "dof": 29,
+      "tasks": "g1_29dof_tasks_32.json",
+      "identical_inputs": true,
+      "spheres": 400,
+      "tool_frames": [
+        "left_wrist_yaw_link",
+        "right_wrist_yaw_link",
+        "left_ankle_roll_link",
+        "right_ankle_roll_link"
+      ],
+      "baseline": {
+        "success": 18,
+        "verified_success": 18,
+        "total": 32,
+        "calls": 32,
+        "plan_ms": {
+          "n": 32,
+          "mean": 555.05381678125,
+          "p50": 327.0804495,
+          "p95": 1582.2295393499999,
+          "max": 1850.196781
+        },
+        "checked_states": 924,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 0
+        },
+        "validation_passed": true,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 8176
+        },
+        "attempt_histogram": {
+          "1": 13,
+          "5": 14,
+          "4": 1,
+          "2": 3,
+          "3": 1
+        },
+        "planned_duration_s": {
+          "n": 18,
+          "mean": 1.246973501311408,
+          "p50": 1.235626459121704,
+          "p95": 1.4452496767044065,
+          "max": 1.534797191619873
+        }
+      },
+      "optimized": {
+        "success": 18,
+        "verified_success": 18,
+        "total": 32,
+        "calls": 32,
+        "plan_ms": {
+          "n": 32,
+          "mean": 247.91160346875,
+          "p50": 138.3348455,
+          "p95": 642.8009427999998,
+          "max": 772.129712
+        },
+        "checked_states": 916,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 0
+        },
+        "validation_passed": true,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 2332
+        },
+        "attempt_histogram": {
+          "1": 13,
+          "5": 14,
+          "4": 1,
+          "2": 3,
+          "3": 1
+        },
+        "planned_duration_s": {
+          "n": 18,
+          "mean": 1.2333094014061823,
+          "p50": 1.228552758693695,
+          "p95": 1.4343544244766233,
+          "max": 1.5193867683410645
+        }
+      },
+      "mean_speedup": 2.238918263667381,
+      "fp32_max_abs": {
+        "fk": 7.259994546593429e-06,
+        "seed_graphs": 0.0,
+        "wide_seed_parity": 0.0
+      },
+      "verified_changes_zero_based": {
+        "gains": [],
+        "losses": []
+      },
+      "common_motion_s": {
+        "n": 18,
+        "longer_count": 0,
+        "baseline": 1.246973501311408,
+        "optimized": 1.2333094014061823
+      },
+      "same_stack_control": {
+        "mean_ms": 477.82859815625,
+        "verified_success": 18,
+        "mean_speedup": 1.9274152216779226
+      }
+    },
+    "plan49": {
+      "dof": 49,
+      "tasks": "g1_49dof_tasks_24.json",
+      "identical_inputs": true,
+      "spheres": 674,
+      "tool_frames": [
+        "right_hand_index_1_link",
+        "left_hand_index_1_link",
+        "right_ankle_roll_link",
+        "left_ankle_roll_link"
+      ],
+      "baseline": {
+        "success": 21,
+        "verified_success": 21,
+        "total": 24,
+        "calls": 24,
+        "plan_ms": {
+          "n": 24,
+          "mean": 1236.4460484583335,
+          "p50": 322.466091,
+          "p95": 3536.4638717,
+          "max": 4037.247337
+        },
+        "checked_states": 13175,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 0
+        },
+        "validation_passed": true,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 15780
+        },
+        "attempt_histogram": {
+          "1": 7,
+          "2": 7,
+          "3": 1,
+          "5": 6,
+          "4": 3
+        },
+        "planned_duration_s": {
+          "n": 21,
+          "mean": 15.64769180615743,
+          "p50": 16.805892944335938,
+          "p95": 22.184288024902344,
+          "max": 23.153514862060547
+        }
+      },
+      "optimized": {
+        "success": 21,
+        "verified_success": 21,
+        "total": 24,
+        "calls": 24,
+        "plan_ms": {
+          "n": 24,
+          "mean": 531.8490004583333,
+          "p50": 109.155366,
+          "p95": 2288.3862996999997,
+          "max": 2638.503254
+        },
+        "checked_states": 2629,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 0
+        },
+        "validation_passed": true,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 5317
+        },
+        "attempt_histogram": {
+          "1": 14,
+          "5": 3,
+          "2": 5,
+          "4": 2
+        },
+        "planned_duration_s": {
+          "n": 21,
+          "mean": 3.0895681381225586,
+          "p50": 2.5609405040740967,
+          "p95": 5.042013168334961,
+          "max": 5.833437442779541
+        }
+      },
+      "mean_speedup": 2.3248065661358717,
+      "fp32_max_abs": {
+        "fk": 8.231971835623297e-06,
+        "rnea": 9.1552734375e-05,
+        "seed_graphs": 0.0,
+        "wide_seed_parity": 0.0
+      },
+      "verified_changes_zero_based": {
+        "gains": [
+          22
+        ],
+        "losses": [
+          2
+        ]
+      },
+      "common_motion_s": {
+        "n": 20,
+        "longer_count": 0,
+        "baseline": 15.424548137187958,
+        "optimized": 3.104914999008179
+      },
+      "same_stack_control": {
+        "mean_ms": 1413.6451544583333,
+        "verified_success": 19,
+        "mean_speedup": 2.6579821589212194
+      }
+    },
+    "ik_single": {
+      "dof": 29,
+      "tasks": "g1_29dof_tasks_32.json",
+      "identical_inputs": true,
+      "spheres": 400,
+      "tool_frames": [
+        "left_wrist_yaw_link",
+        "right_wrist_yaw_link",
+        "left_ankle_roll_link",
+        "right_ankle_roll_link"
+      ],
+      "baseline": {
+        "success": 13,
+        "verified_success": 13,
+        "total": 16,
+        "calls": 16,
+        "plan_ms": {
+          "n": 16,
+          "mean": 26.7674615625,
+          "p50": 26.2232525,
+          "p95": 47.38405825,
+          "max": 48.566098
+        },
+        "checked_states": 13,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 0
+        },
+        "validation_passed": true,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 128
+        },
+        "attempt_histogram": {},
+        "planned_duration_s": null
+      },
+      "optimized": {
+        "success": 13,
+        "verified_success": 13,
+        "total": 16,
+        "calls": 16,
+        "plan_ms": {
+          "n": 16,
+          "mean": 21.2097004375,
+          "p50": 20.977704000000003,
+          "p95": 33.099699,
+          "max": 33.157197
+        },
+        "checked_states": 13,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 0
+        },
+        "validation_passed": true,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 120
+        },
+        "attempt_histogram": {},
+        "planned_duration_s": null
+      },
+      "mean_speedup": 1.2620386431848678,
+      "fp32_max_abs": {
+        "fk": 6.287896576577523e-06
+      }
+    },
+    "ik_batch": {
+      "dof": 29,
+      "tasks": "g1_29dof_tasks_32.json",
+      "identical_inputs": true,
+      "spheres": 400,
+      "tool_frames": [
+        "left_wrist_yaw_link",
+        "right_wrist_yaw_link",
+        "left_ankle_roll_link",
+        "right_ankle_roll_link"
+      ],
+      "baseline": {
+        "success": 74,
+        "verified_success": 73,
+        "total": 80,
+        "calls": 5,
+        "plan_ms": {
+          "n": 5,
+          "mean": 168.22540580000003,
+          "p50": 162.748625,
+          "p95": 182.05994760000002,
+          "max": 185.56478
+        },
+        "checked_states": 74,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 1
+        },
+        "validation_passed": false,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 55
+        },
+        "attempt_histogram": {},
+        "planned_duration_s": null
+      },
+      "optimized": {
+        "success": 74,
+        "verified_success": 74,
+        "total": 80,
+        "calls": 5,
+        "plan_ms": {
+          "n": 5,
+          "mean": 121.27008479999999,
+          "p50": 118.194632,
+          "p95": 131.217878,
+          "max": 134.178174
+        },
+        "checked_states": 74,
+        "violations": {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 0
+        },
+        "validation_passed": true,
+        "timed_graph": {
+          "captures": 0,
+          "fallbacks": 0,
+          "replays": 55
+        },
+        "attempt_histogram": {},
+        "planned_duration_s": null
+      },
+      "mean_speedup": 1.387196241162355,
+      "fp32_max_abs": {
+        "fk": 5.971897478973531e-06
+      }
+    }
+  },
+  "xray": {
+    "plan29": {
+      "L-BFGS": {
+        "task_index": 0,
+        "baseline": {
+          "profiled_wall_ms": 111.519495,
+          "device_ms": 100.89225,
+          "host_gap_ms": 10.627245000000002,
+          "unprofiled_wall_ms": 102.992572
+        },
+        "optimized": {
+          "profiled_wall_ms": 84.583354,
+          "device_ms": 74.90375,
+          "host_gap_ms": 9.679603999999998,
+          "unprofiled_wall_ms": 75.559235
+        },
+        "profiled_wall_speedup": 1.3184567615987421
+      },
+      "Direct": {
+        "task_index": 0,
+        "baseline": {
+          "profiled_wall_ms": 45.514693,
+          "device_ms": 40.8365,
+          "host_gap_ms": 4.678193,
+          "unprofiled_wall_ms": 43.789297
+        },
+        "optimized": {
+          "profiled_wall_ms": 47.344858,
+          "device_ms": 44.49275,
+          "host_gap_ms": 2.852108000000001,
+          "unprofiled_wall_ms": 44.032331
+        },
+        "profiled_wall_speedup": 0.9613439541840003
+      }
+    },
+    "plan49": {
+      "L-BFGS": {
+        "task_index": 13,
+        "baseline": {
+          "profiled_wall_ms": 340.438009,
+          "device_ms": 322.264,
+          "host_gap_ms": 18.174009000000012,
+          "unprofiled_wall_ms": 321.676934
+        },
+        "optimized": {
+          "profiled_wall_ms": 119.585056,
+          "device_ms": 104.537,
+          "host_gap_ms": 15.048055999999988,
+          "unprofiled_wall_ms": 105.150286
+        },
+        "profiled_wall_speedup": 2.846827357759485
+      },
+      "Direct": {
+        "task_index": 10,
+        "baseline": {
+          "profiled_wall_ms": 74.338555,
+          "device_ms": 60.66625,
+          "host_gap_ms": 13.672305000000001,
+          "unprofiled_wall_ms": 60.935312
+        },
+        "optimized": {
+          "profiled_wall_ms": 69.997808,
+          "device_ms": 62.99675,
+          "host_gap_ms": 7.0010580000000076,
+          "unprofiled_wall_ms": 61.064294
+        },
+        "profiled_wall_speedup": 1.0620126133092624
+      }
+    }
+  },
+  "franka_phase9": {
+    "baseline": {
+      "n": 5180,
+      "certified": 5145,
+      "mean_ms": 16.83960501930502,
+      "p50_ms": 8.49,
+      "p95_ms": 19.04935,
+      "p98_ms": 70.83160000000005
+    },
+    "phase9": {
+      "n": 5180,
+      "certified": 5153,
+      "mean_ms": 8.113729536679537,
+      "p50_ms": 3.189,
+      "p95_ms": 11.997550000000006,
+      "p98_ms": 39.75586000000002
+    },
+    "mean_speedup": 2.075445692782663
+  },
+  "verification": {
+    "planning_zero_violations": true,
+    "all_suites_zero_violations": false,
+    "violations_zero_based": [
+      [
+        "baseline",
+        "ik_batch",
+        0,
+        5,
+        {
+          "nonfinite": 0,
+          "joint_limit": 0,
+          "collision": 0,
+          "self_collision": 1
+        }
+      ]
+    ],
+    "timed_captures": 0,
+    "timed_fallbacks": 0,
+    "identical_frozen_tasks": true,
+    "optimized_validation_passed": true,
+    "baseline_validation_passed": false,
+    "xray_validation_passed": true,
+    "g1_task_id_routing_detected": false,
+    "legacy_diagnostics_with_fixed_franka_cases": 3,
+    "original_tree": {
+      "visible_entries": 8040,
+      "changed_visible_entries": 0,
+      "unreadable_subtrees": 5,
+      "fully_verified": false
+    },
+    "resource_observations": [
+      {
+        "observed_at": "2026-12-22T09:47:46+08:00",
+        "npu_1": "idle",
+        "npu_7": "idle",
+        "running_benchmark_containers": 0
+      },
+      {
+        "observed_at": "2026-12-22T09:53:29+08:00",
+        "npu_1": "busy",
+        "npu_7": "idle",
+        "running_benchmark_containers": 0
+      },
+      {
+        "observed_at": "2026-12-22T09:54:01+08:00",
+        "npu_1": "busy",
+        "npu_7": "idle",
+        "running_benchmark_containers": 0
+      }
+    ]
+  },
+  "timing": "All synchronized calls including failures, excluding target FK, verification and profiling. X-Ray uses one instrumented call per route and arm.",
+  "versions": {
+    "baseline": "Triton 3.2.0",
+    "optimized": "Triton 3.6.0",
+    "control": "Triton 3.6.0"
+  }
+}

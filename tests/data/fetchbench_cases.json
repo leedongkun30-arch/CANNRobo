@@ -1,0 +1,709 @@
+{
+ "source": "princeton-vl/FetchBench-CORL2024",
+ "source_commit_note": "InfiniGym/isaacgymenvs/config/scene/benchmark_eval/*.yaml",
+ "source_license": "BSD-3-Clause (c) 2024 Princeton Vision & Learning Lab",
+ "paper": "https://arxiv.org/abs/2406.11793",
+ "note": "只是用例索引：场景几何、物体网格与抓取位姿都在 FetchBench 的 asset_release.zip 里，不随本仓库分发（其中 Acronym 部分是 CC BY-NC 4.0）。用 tools/fetchbench_extract.py 指向已下载的资产包来生成可跑的清单。",
+ "cases": [
+  {
+   "name": "RigidObjCellShelfDesk_0",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_20",
+   "scene_index": 20,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_1",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_45",
+   "scene_index": 45,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_2",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_18",
+   "scene_index": 18,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_3",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_23",
+   "scene_index": 23,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_4",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_16",
+   "scene_index": 16,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_5",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_40",
+   "scene_index": 40,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_6",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_27",
+   "scene_index": 27,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_7",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_41",
+   "scene_index": 41,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_8",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_21",
+   "scene_index": 21,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjCellShelfDesk_9",
+   "family": "CellShelfDesk",
+   "scene_dir": "benchmark_eval/CellShelfDesk/CellShelfDeskSceneFactory_46",
+   "scene_index": 46,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDeskWall_0",
+   "family": "DeskWall",
+   "scene_dir": "benchmark_eval/DeskWall/DeskWallSceneFactory_25",
+   "scene_index": 25,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDeskWall_1",
+   "family": "DeskWall",
+   "scene_dir": "benchmark_eval/DeskWall/DeskWallSceneFactory_32",
+   "scene_index": 32,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDeskWall_2",
+   "family": "DeskWall",
+   "scene_dir": "benchmark_eval/DeskWall/DeskWallSceneFactory_12",
+   "scene_index": 12,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDeskWall_3",
+   "family": "DeskWall",
+   "scene_dir": "benchmark_eval/DeskWall/DeskWallSceneFactory_14",
+   "scene_index": 14,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDeskWall_4",
+   "family": "DeskWall",
+   "scene_dir": "benchmark_eval/DeskWall/DeskWallSceneFactory_18",
+   "scene_index": 18,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDeskWall_5",
+   "family": "DeskWall",
+   "scene_dir": "benchmark_eval/DeskWall/DeskWallSceneFactory_26",
+   "scene_index": 26,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDeskWall_6",
+   "family": "DeskWall",
+   "scene_dir": "benchmark_eval/DeskWall/DeskWallSceneFactory_23",
+   "scene_index": 23,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDesk_0",
+   "family": "Desk",
+   "scene_dir": "benchmark_eval/Desk/DeskSceneFactory_48",
+   "scene_index": 48,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDesk_1",
+   "family": "Desk",
+   "scene_dir": "benchmark_eval/Desk/DeskSceneFactory_25",
+   "scene_index": 25,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDesk_2",
+   "family": "Desk",
+   "scene_dir": "benchmark_eval/Desk/DeskSceneFactory_46",
+   "scene_index": 46,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDesk_3",
+   "family": "Desk",
+   "scene_dir": "benchmark_eval/Desk/DeskSceneFactory_11",
+   "scene_index": 11,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDesk_4",
+   "family": "Desk",
+   "scene_dir": "benchmark_eval/Desk/DeskSceneFactory_30",
+   "scene_index": 30,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDesk_5",
+   "family": "Desk",
+   "scene_dir": "benchmark_eval/Desk/DeskSceneFactory_3",
+   "scene_index": 3,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDoubleDoorCabinet_0",
+   "family": "DoubleDoorCabinet",
+   "scene_dir": "benchmark_eval/DoubleDoorCabinet/DoubleDoorCabinetSceneFactory_40",
+   "scene_index": 40,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDoubleDoorCabinet_1",
+   "family": "DoubleDoorCabinet",
+   "scene_dir": "benchmark_eval/DoubleDoorCabinet/DoubleDoorCabinetSceneFactory_50",
+   "scene_index": 50,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDoubleDoorCabinet_2",
+   "family": "DoubleDoorCabinet",
+   "scene_dir": "benchmark_eval/DoubleDoorCabinet/DoubleDoorCabinetSceneFactory_43",
+   "scene_index": 43,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDoubleDoorCabinet_3",
+   "family": "DoubleDoorCabinet",
+   "scene_dir": "benchmark_eval/DoubleDoorCabinet/DoubleDoorCabinetSceneFactory_44",
+   "scene_index": 44,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDoubleDoorCabinet_4",
+   "family": "DoubleDoorCabinet",
+   "scene_dir": "benchmark_eval/DoubleDoorCabinet/DoubleDoorCabinetSceneFactory_45",
+   "scene_index": 45,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDoubleDoorCabinet_5",
+   "family": "DoubleDoorCabinet",
+   "scene_dir": "benchmark_eval/DoubleDoorCabinet/DoubleDoorCabinetSceneFactory_46",
+   "scene_index": 46,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_0",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_17",
+   "scene_index": 17,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_1",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_43",
+   "scene_index": 43,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_2",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_6",
+   "scene_index": 6,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_3",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_5",
+   "scene_index": 5,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_4",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_20",
+   "scene_index": 20,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_5",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_8",
+   "scene_index": 8,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_6",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_28",
+   "scene_index": 28,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_7",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_18",
+   "scene_index": 18,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_8",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_23",
+   "scene_index": 23,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawerShelf_9",
+   "family": "DrawerShelf",
+   "scene_dir": "benchmark_eval/DrawerShelf/DrawerShelfSceneFactory_0",
+   "scene_index": 0,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawer_0",
+   "family": "Drawer",
+   "scene_dir": "benchmark_eval/Drawer/DrawerSceneFactory_15",
+   "scene_index": 15,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawer_1",
+   "family": "Drawer",
+   "scene_dir": "benchmark_eval/Drawer/DrawerSceneFactory_28",
+   "scene_index": 28,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawer_2",
+   "family": "Drawer",
+   "scene_dir": "benchmark_eval/Drawer/DrawerSceneFactory_26",
+   "scene_index": 26,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawer_3",
+   "family": "Drawer",
+   "scene_dir": "benchmark_eval/Drawer/DrawerSceneFactory_39",
+   "scene_index": 39,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawer_4",
+   "family": "Drawer",
+   "scene_dir": "benchmark_eval/Drawer/DrawerSceneFactory_43",
+   "scene_index": 43,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjDrawer_5",
+   "family": "Drawer",
+   "scene_dir": "benchmark_eval/Drawer/DrawerSceneFactory_42",
+   "scene_index": 42,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjEketShelf_0",
+   "family": "EketShelf",
+   "scene_dir": "benchmark_eval/EketShelf/EketShelfSceneFactory_18",
+   "scene_index": 18,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjEketShelf_1",
+   "family": "EketShelf",
+   "scene_dir": "benchmark_eval/EketShelf/EketShelfSceneFactory_0",
+   "scene_index": 0,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjEketShelf_2",
+   "family": "EketShelf",
+   "scene_dir": "benchmark_eval/EketShelf/EketShelfSceneFactory_33",
+   "scene_index": 33,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjEketShelf_3",
+   "family": "EketShelf",
+   "scene_dir": "benchmark_eval/EketShelf/EketShelfSceneFactory_37",
+   "scene_index": 37,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjEketShelf_4",
+   "family": "EketShelf",
+   "scene_dir": "benchmark_eval/EketShelf/EketShelfSceneFactory_27",
+   "scene_index": 27,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_0",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_9",
+   "scene_index": 9,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_1",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_17",
+   "scene_index": 17,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_2",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_42",
+   "scene_index": 42,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_3",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_8",
+   "scene_index": 8,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_4",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_23",
+   "scene_index": 23,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_5",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_48",
+   "scene_index": 48,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_6",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_40",
+   "scene_index": 40,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_7",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_11",
+   "scene_index": 11,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelfDesk_8",
+   "family": "LargeShelfDesk",
+   "scene_dir": "benchmark_eval/LargeShelfDesk/LargeShelfDeskSceneFactory_31",
+   "scene_index": 31,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_0",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_11",
+   "scene_index": 11,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_1",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_35",
+   "scene_index": 35,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_2",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_31",
+   "scene_index": 31,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_3",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_42",
+   "scene_index": 42,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_4",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_46",
+   "scene_index": 46,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_5",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_16",
+   "scene_index": 16,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_6",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_3",
+   "scene_index": 3,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_7",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_27",
+   "scene_index": 27,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_8",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_1",
+   "scene_index": 1,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLargeShelf_9",
+   "family": "LargeShelf",
+   "scene_dir": "benchmark_eval/LargeShelf/LargeShelfSceneFactory_47",
+   "scene_index": 47,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_0",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_1",
+   "scene_index": 1,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_1",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_7",
+   "scene_index": 7,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_2",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_13",
+   "scene_index": 13,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_3",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_43",
+   "scene_index": 43,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_4",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_32",
+   "scene_index": 32,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_5",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_33",
+   "scene_index": 33,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_6",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_29",
+   "scene_index": 29,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_7",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_16",
+   "scene_index": 16,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_8",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_24",
+   "scene_index": 24,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjLayerShelf_9",
+   "family": "LayerShelf",
+   "scene_dir": "benchmark_eval/LayerShelf/LayerShelfSceneFactory_30",
+   "scene_index": 30,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_0",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_31",
+   "scene_index": 31,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_1",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_34",
+   "scene_index": 34,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_2",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_9",
+   "scene_index": 9,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_3",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_30",
+   "scene_index": 30,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_4",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_13",
+   "scene_index": 13,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_5",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_29",
+   "scene_index": 29,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_6",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_27",
+   "scene_index": 27,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_7",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_41",
+   "scene_index": 41,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjRoundTable_8",
+   "family": "RoundTable",
+   "scene_dir": "benchmark_eval/RoundTable/RoundTableSceneFactory_33",
+   "scene_index": 33,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjSingleDoorCabinetDesk_0",
+   "family": "SingleDoorCabinetDesk",
+   "scene_dir": "benchmark_eval/SingleDoorCabinetDesk/SingleDoorCabinetDeskSceneFactory_24",
+   "scene_index": 24,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjSingleDoorCabinetDesk_1",
+   "family": "SingleDoorCabinetDesk",
+   "scene_dir": "benchmark_eval/SingleDoorCabinetDesk/SingleDoorCabinetDeskSceneFactory_35",
+   "scene_index": 35,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjSingleDoorCabinetDesk_2",
+   "family": "SingleDoorCabinetDesk",
+   "scene_dir": "benchmark_eval/SingleDoorCabinetDesk/SingleDoorCabinetDeskSceneFactory_47",
+   "scene_index": 47,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjSingleDoorCabinetDesk_3",
+   "family": "SingleDoorCabinetDesk",
+   "scene_dir": "benchmark_eval/SingleDoorCabinetDesk/SingleDoorCabinetDeskSceneFactory_25",
+   "scene_index": 25,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjSingleDoorCabinetDesk_4",
+   "family": "SingleDoorCabinetDesk",
+   "scene_dir": "benchmark_eval/SingleDoorCabinetDesk/SingleDoorCabinetDeskSceneFactory_36",
+   "scene_index": 36,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjSingleDoorCabinetDesk_5",
+   "family": "SingleDoorCabinetDesk",
+   "scene_dir": "benchmark_eval/SingleDoorCabinetDesk/SingleDoorCabinetDeskSceneFactory_16",
+   "scene_index": 16,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjSingleDoorCabinetDesk_6",
+   "family": "SingleDoorCabinetDesk",
+   "scene_dir": "benchmark_eval/SingleDoorCabinetDesk/SingleDoorCabinetDeskSceneFactory_13",
+   "scene_index": 13,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjTriangleShelfDesk_0",
+   "family": "TriangleShelfDesk",
+   "scene_dir": "benchmark_eval/TriangleShelfDesk/TriangleShelfDeskSceneFactory_15",
+   "scene_index": 15,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjTriangleShelfDesk_1",
+   "family": "TriangleShelfDesk",
+   "scene_dir": "benchmark_eval/TriangleShelfDesk/TriangleShelfDeskSceneFactory_5",
+   "scene_index": 5,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjTriangleShelfDesk_2",
+   "family": "TriangleShelfDesk",
+   "scene_dir": "benchmark_eval/TriangleShelfDesk/TriangleShelfDeskSceneFactory_16",
+   "scene_index": 16,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjTriangleShelfDesk_3",
+   "family": "TriangleShelfDesk",
+   "scene_dir": "benchmark_eval/TriangleShelfDesk/TriangleShelfDeskSceneFactory_42",
+   "scene_index": 42,
+   "num_tasks": 60
+  },
+  {
+   "name": "RigidObjTriangleShelfDesk_4",
+   "family": "TriangleShelfDesk",
+   "scene_dir": "benchmark_eval/TriangleShelfDesk/TriangleShelfDeskSceneFactory_31",
+   "scene_index": 31,
+   "num_tasks": 60
+  }
+ ]
+}

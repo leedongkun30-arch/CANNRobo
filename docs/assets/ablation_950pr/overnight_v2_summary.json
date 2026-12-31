@@ -1,0 +1,1754 @@
+{
+  "hardware": "Ascend 950PR (28 AI Cores / 56 AIV, 1650 MHz)",
+  "precision": "FP32",
+  "hf32": false,
+  "execution_mode": "torch.npu.NPUGraph",
+  "franka": {
+    "prev_A": {
+      "repeats": 3,
+      "mean_ms": 20.471,
+      "sd_ms": 0.169,
+      "p50_ms": 6.716,
+      "p95_ms": 42.102,
+      "certified": [
+        5146,
+        5146,
+        5146
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ]
+    },
+    "prev_B": {
+      "repeats": 3,
+      "mean_ms": 11.11,
+      "sd_ms": 0.113,
+      "mean_list": [
+        11.24,
+        11.032,
+        11.058
+      ],
+      "p50_ms": 2.396,
+      "p95_ms": 29.043,
+      "certified": [
+        5153,
+        5153,
+        5153
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "cpp_external_rejections": [
+        0,
+        0,
+        0
+      ],
+      "prm_queries": [
+        158,
+        158,
+        158
+      ],
+      "direct_hits": [
+        3430,
+        3430,
+        3430
+      ],
+      "ac_calls_r1": {}
+    },
+    "prev_C": {
+      "repeats": 3,
+      "mean_ms": 11.44,
+      "sd_ms": 0.033,
+      "mean_list": [
+        11.477,
+        11.43,
+        11.414
+      ],
+      "p50_ms": 2.363,
+      "p95_ms": 30.266,
+      "certified": [
+        5152,
+        5152,
+        5152
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "cpp_external_rejections": [
+        1,
+        1,
+        1
+      ],
+      "prm_queries": [
+        166,
+        166,
+        166
+      ],
+      "direct_hits": [
+        3421,
+        3421,
+        3421
+      ],
+      "ac_calls_r1": {
+        "launch_g1_cuboid_static_hoist_ac:ok": 640,
+        "launch_g1_fk_forward_soa_ac:ok": 4448,
+        "launch_g1_pose_h1_fused1d_ac:ok": 2660,
+        "launch_k10_exact_obb_min_dist_soa_ac:ok": 48,
+        "launch_k11_required_dt_ac:ok": 228,
+        "launch_k12_ik_rank_gather_ac:ok": 60,
+        "launch_k13a_init_fit_ac:ok": 76,
+        "launch_k13c_val_masks_ac:ok": 144,
+        "launch_k14a_octree_prune_ac:ok": 12,
+        "launch_k14b_tool_pose_conv_err_ac:ok": 208,
+        "launch_k14c_l2_dist_ac:ok": 68,
+        "launch_k5a_bspline_pack_ctrl_ac:ok": 1268,
+        "launch_k5c_wolfe_update_best_ac:ok": 3400,
+        "launch_k7_chol_ac:ok": 152,
+        "launch_k9_shortlist_build_cand_ac:ok": 12,
+        "launch_lbfgs_fused1_dyn_ac:ok": 2560
+      }
+    },
+    "prev_C_wave15": {
+      "repeats": 3,
+      "mean_ms": 6.853,
+      "sd_ms": 0.037,
+      "mean_list": [
+        6.827,
+        6.837,
+        6.895
+      ],
+      "p50_ms": 2.369,
+      "p95_ms": 9.745,
+      "certified": [
+        5153,
+        5153,
+        5153
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "cpp_external_rejections": [
+        0,
+        0,
+        0
+      ],
+      "prm_queries": [
+        161,
+        161,
+        161
+      ],
+      "direct_hits": [
+        3421,
+        3421,
+        3421
+      ],
+      "ac_calls_r1": {
+        "launch_g1_cuboid_static_hoist_ac:ok": 679,
+        "launch_g1_fk_forward_soa_ac:ok": 4535,
+        "launch_g1_pose_h1_fused1d_ac:ok": 2660,
+        "launch_k10_exact_obb_min_dist_soa_ac:ok": 96,
+        "launch_k11_required_dt_ac:ok": 228,
+        "launch_k12_ik_rank_gather_ac:ok": 60,
+        "launch_k13a_init_fit_ac:ok": 76,
+        "launch_k13c_val_masks_ac:ok": 168,
+        "launch_k14a_octree_prune_ac:ok": 12,
+        "launch_k14b_tool_pose_conv_err_ac:ok": 208,
+        "launch_k14c_l2_dist_ac:ok": 68,
+        "launch_k5a_bspline_pack_ctrl_ac:ok": 1268,
+        "launch_k5c_wolfe_update_best_ac:ok": 3400,
+        "launch_k7_chol_ac:ok": 152,
+        "launch_k9_shortlist_build_cand_ac:ok": 12,
+        "launch_lbfgs_fused1_dyn_ac:ok": 2560
+      }
+    },
+    "C_v2": {
+      "repeats": 3,
+      "mean_ms": 10.788,
+      "sd_ms": 0.057,
+      "mean_list": [
+        10.77,
+        10.852,
+        10.742
+      ],
+      "p50_ms": 2.321,
+      "p95_ms": 28.725,
+      "certified": [
+        5152,
+        5152,
+        5152
+      ],
+      "total": [
+        5180,
+        5180,
+        5180
+      ],
+      "cpp_external_rejections": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        35461,
+        35456,
+        35456
+      ],
+      "timed_captures": [
+        0,
+        0,
+        0
+      ],
+      "capture_errors": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": false,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_pose_h1_fused1d_ac:ok": 2660,
+          "launch_k10_exact_obb_min_dist_soa_ac:ok": 48,
+          "launch_k11_required_dt_ac:ok": 228,
+          "launch_k12_ik_rank_gather_ac:ok": 60,
+          "launch_k13a_init_fit_ac:ok": 76,
+          "launch_k13c_val_masks_ac:ok": 144,
+          "launch_k14a_octree_prune_ac:ok": 12,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 208,
+          "launch_k14c_l2_dist_ac:ok": 68,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 1268,
+          "launch_k5c_wolfe_update_best_ac:ok": 3400,
+          "launch_k7_chol_ac:ok": 152,
+          "launch_k9_shortlist_build_cand_ac:ok": 12,
+          "launch_lbfgs_fused1_dyn_ac:ok": 2560
+        }
+      }
+    },
+    "C_v2_wave15": {
+      "repeats": 3,
+      "mean_ms": 6.397,
+      "sd_ms": 0.068,
+      "mean_list": [
+        6.471,
+        6.384,
+        6.337
+      ],
+      "p50_ms": 2.357,
+      "p95_ms": 9.29,
+      "certified": [
+        5153,
+        5153,
+        5153
+      ],
+      "total": [
+        5180,
+        5180,
+        5180
+      ],
+      "cpp_external_rejections": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        7488,
+        7488,
+        7488
+      ],
+      "timed_captures": [
+        0,
+        0,
+        0
+      ],
+      "capture_errors": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": false,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_pose_h1_fused1d_ac:ok": 2660,
+          "launch_k10_exact_obb_min_dist_soa_ac:ok": 96,
+          "launch_k11_required_dt_ac:ok": 228,
+          "launch_k12_ik_rank_gather_ac:ok": 60,
+          "launch_k13a_init_fit_ac:ok": 76,
+          "launch_k13c_val_masks_ac:ok": 168,
+          "launch_k14a_octree_prune_ac:ok": 12,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 208,
+          "launch_k14c_l2_dist_ac:ok": 68,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 1268,
+          "launch_k5c_wolfe_update_best_ac:ok": 3400,
+          "launch_k7_chol_ac:ok": 152,
+          "launch_k9_shortlist_build_cand_ac:ok": 12,
+          "launch_lbfgs_fused1_dyn_ac:ok": 2560
+        }
+      }
+    },
+    "PureCANN27": {
+      "repeats": 3,
+      "mean_ms": 11.341,
+      "sd_ms": 0.026,
+      "mean_list": [
+        11.336,
+        11.37,
+        11.318
+      ],
+      "p50_ms": 2.343,
+      "p95_ms": 30.185,
+      "certified": [
+        5152,
+        5152,
+        5152
+      ],
+      "total": [
+        5180,
+        5180,
+        5180
+      ],
+      "cpp_external_rejections": [
+        1,
+        1,
+        1
+      ],
+      "replays": [
+        35620,
+        35620,
+        35620
+      ],
+      "timed_captures": [
+        0,
+        0,
+        0
+      ],
+      "capture_errors": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": true,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_cuboid_static_hoist_ac:ok": 640,
+          "launch_g1_fk_forward_soa_ac:ok": 4448,
+          "launch_g1_pose_h1_fused1d_ac:ok": 2660,
+          "launch_k10_exact_obb_min_dist_soa_ac:ok": 48,
+          "launch_k11_required_dt_ac:ok": 228,
+          "launch_k12_ik_rank_gather_ac:ok": 60,
+          "launch_k13a_init_fit_ac:ok": 76,
+          "launch_k13b_timeopt_status_copy_ac:ok": 144,
+          "launch_k13c_val_masks_ac:ok": 144,
+          "launch_k14a_octree_prune_ac:ok": 12,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 208,
+          "launch_k14c_l2_dist_ac:ok": 68,
+          "launch_k14d_sc_binary_ac:ok": 472,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 1268,
+          "launch_k5b_cat_sum_bh_ac:ok": 3500,
+          "launch_k5c_wolfe_update_best_ac:ok": 3400,
+          "launch_k7_chol_ac:ok": 152,
+          "launch_k8_self_min_dist_soa_ac:ok": 104,
+          "launch_k9_shortlist_build_cand_ac:ok": 12,
+          "launch_k9_shortlist_score_ac:ok": 12,
+          "launch_lbfgs_fused1_dyn_ac:ok": 2560
+        }
+      }
+    },
+    "PureCANN27_wave15": {
+      "repeats": 3,
+      "mean_ms": 6.788,
+      "sd_ms": 0.055,
+      "mean_list": [
+        6.833,
+        6.727,
+        6.805
+      ],
+      "p50_ms": 2.33,
+      "p95_ms": 9.626,
+      "certified": [
+        5153,
+        5153,
+        5153
+      ],
+      "total": [
+        5180,
+        5180,
+        5180
+      ],
+      "cpp_external_rejections": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        7329,
+        7329,
+        7329
+      ],
+      "timed_captures": [
+        0,
+        0,
+        0
+      ],
+      "capture_errors": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": true,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_cuboid_static_hoist_ac:ok": 679,
+          "launch_g1_fk_forward_soa_ac:ok": 4535,
+          "launch_g1_pose_h1_fused1d_ac:ok": 2660,
+          "launch_k10_exact_obb_min_dist_soa_ac:ok": 96,
+          "launch_k11_required_dt_ac:ok": 228,
+          "launch_k12_ik_rank_gather_ac:ok": 60,
+          "launch_k13a_init_fit_ac:ok": 76,
+          "launch_k13b_timeopt_status_copy_ac:ok": 168,
+          "launch_k13c_val_masks_ac:ok": 168,
+          "launch_k14a_octree_prune_ac:ok": 12,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 208,
+          "launch_k14c_l2_dist_ac:ok": 68,
+          "launch_k14d_sc_binary_ac:ok": 496,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 1268,
+          "launch_k5b_cat_sum_bh_ac:ok": 3500,
+          "launch_k5c_wolfe_update_best_ac:ok": 3400,
+          "launch_k7_chol_ac:ok": 152,
+          "launch_k8_self_min_dist_soa_ac:ok": 104,
+          "launch_k9_shortlist_build_cand_ac:ok": 12,
+          "launch_k9_shortlist_score_ac:ok": 12,
+          "launch_lbfgs_fused1_dyn_ac:ok": 2560
+        }
+      }
+    }
+  },
+  "g1_49": {
+    "prev_A": {
+      "repeats": 3,
+      "mean_ms": 528.39,
+      "sd_ms": 0.421,
+      "mean_list": [
+        528.573,
+        527.909,
+        528.688
+      ],
+      "p50_ms": 109.524,
+      "p95_ms": 2256.053,
+      "verified": [
+        21,
+        21,
+        21
+      ],
+      "replays": [
+        5317,
+        5317,
+        5317
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {}
+    },
+    "prev_B": {
+      "repeats": 3,
+      "mean_ms": 236.112,
+      "sd_ms": 0.658,
+      "mean_list": [
+        235.43,
+        236.162,
+        236.744
+      ],
+      "p50_ms": 55.552,
+      "p95_ms": 923.946,
+      "verified": [
+        21,
+        21,
+        21
+      ],
+      "replays": [
+        3399,
+        3399,
+        3399
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {}
+    },
+    "prev_C": {
+      "repeats": 3,
+      "mean_ms": 238.322,
+      "sd_ms": 1.777,
+      "mean_list": [
+        236.479,
+        240.024,
+        238.462
+      ],
+      "p50_ms": 57.537,
+      "p95_ms": 958.305,
+      "verified": [
+        22,
+        22,
+        22
+      ],
+      "replays": [
+        3487,
+        3487,
+        3487
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "launch_g1_fk_forward_soa_ac:ok": 1279,
+        "launch_g1_pose_h1_fused1d_ac:ok": 904,
+        "launch_g1_pose_soa_to_aos_t4_ac:ok": 32,
+        "launch_k13a_init_fit_ac:ok": 14,
+        "launch_k13c_val_masks_ac:ok": 9,
+        "launch_k14b_tool_pose_conv_err_ac:ok": 19,
+        "launch_k14c_l2_dist_ac:ok": 8,
+        "launch_k5a_bspline_pack_ctrl_ac:ok": 356,
+        "launch_k5c_wolfe_update_best_ac:ok": 640,
+        "launch_k5c_wolfe_update_best_ac:skip": 275,
+        "launch_k7_chol_ac:ok": 28,
+        "launch_lbfgs_fused1_dyn_ac:ok": 640
+      }
+    },
+    "C_v2": {
+      "repeats": 3,
+      "mean_ms": 224.357,
+      "sd_ms": 1.516,
+      "mean_list": [
+        222.725,
+        224.624,
+        225.72
+      ],
+      "p50_ms": 56.001,
+      "p95_ms": 868.912,
+      "verified": [
+        22,
+        22,
+        22
+      ],
+      "total": [
+        24,
+        24,
+        24
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        3487,
+        3487,
+        3487
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": false,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_fk_forward_soa_ac:ok": 1279,
+          "launch_g1_pose_h1_fused1d_ac:ok": 904,
+          "launch_g1_pose_soa_to_aos_t4_ac:ok": 32,
+          "launch_g1_s23_opt40_ac:ok": 658,
+          "launch_k13a_init_fit_ac:ok": 14,
+          "launch_k13c_val_masks_ac:ok": 9,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 19,
+          "launch_k14c_l2_dist_ac:ok": 8,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 356,
+          "launch_k5c_wolfe_update_best_ac:ok": 640,
+          "launch_k5c_wolfe_update_best_ac:skip": 275,
+          "launch_k7_chol_ac:ok": 28,
+          "launch_lbfgs_fused1_dyn_ac:ok": 640
+        }
+      }
+    },
+    "PureCANN27": {
+      "repeats": 3,
+      "mean_ms": 263.513,
+      "sd_ms": 0.764,
+      "mean_list": [
+        263.16,
+        262.99,
+        264.39
+      ],
+      "p50_ms": 65.9,
+      "p95_ms": 1140.584,
+      "verified": [
+        22,
+        22,
+        22
+      ],
+      "total": [
+        24,
+        24,
+        24
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        3272,
+        3272,
+        3272
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": true,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_fk_forward_soa_ac:ok": 1279,
+          "launch_g1_h4_pack_bmask_ac:ok": 658,
+          "launch_g1_h4_precompute_rad_ac:ok": 12,
+          "launch_g1_link_wrench_ac:ok": 934,
+          "launch_g1_pose_h1_fused1d_ac:ok": 904,
+          "launch_g1_pose_soa_to_aos_t4_ac:ok": 32,
+          "launch_g1_s23_opt40_ac:ok": 658,
+          "launch_k13a_init_fit_ac:ok": 14,
+          "launch_k13b_timeopt_status_copy_ac:ok": 9,
+          "launch_k13c_val_masks_ac:ok": 9,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 19,
+          "launch_k14c_l2_dist_ac:ok": 8,
+          "launch_k14d_sc_binary_ac:ok": 60,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 356,
+          "launch_k5b_cat_sum_bh_ac:ok": 648,
+          "launch_k5c_wolfe_update_best_ac:ok": 640,
+          "launch_k5c_wolfe_update_best_ac:skip": 275,
+          "launch_k7_chol_ac:ok": 28,
+          "launch_lbfgs_fused1_dyn_ac:ok": 640
+        }
+      }
+    }
+  },
+  "g1_29": {
+    "A": {
+      "repeats": 3,
+      "mean_ms": 247.437,
+      "sd_ms": 0.685,
+      "mean_list": [
+        248.207,
+        247.21,
+        246.895
+      ],
+      "p50_ms": 138.963,
+      "p95_ms": 641.697,
+      "verified": [
+        18,
+        18,
+        18
+      ],
+      "total": [
+        32,
+        32,
+        32
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        2332,
+        2332,
+        2332
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "triton",
+        "should_use_native_cann": false,
+        "should_use_native_cann_fallback_only": false,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {}
+      }
+    },
+    "B": {
+      "repeats": 3,
+      "mean_ms": 175.286,
+      "sd_ms": 0.473,
+      "mean_list": [
+        175.323,
+        174.796,
+        175.74
+      ],
+      "p50_ms": 98.541,
+      "p95_ms": 444.83,
+      "verified": [
+        18,
+        18,
+        18
+      ],
+      "total": [
+        32,
+        32,
+        32
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        2148,
+        2148,
+        2148
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "triton",
+        "should_use_native_cann": false,
+        "should_use_native_cann_fallback_only": false,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {}
+      }
+    },
+    "C_v2": {
+      "repeats": 3,
+      "mean_ms": 186.155,
+      "sd_ms": 1.465,
+      "mean_list": [
+        184.683,
+        187.612,
+        186.169
+      ],
+      "p50_ms": 120.647,
+      "p95_ms": 443.684,
+      "verified": [
+        18,
+        18,
+        18
+      ],
+      "total": [
+        32,
+        32,
+        32
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        2211,
+        2211,
+        2211
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": false,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_fk_forward_soa_ac:ok": 1314,
+          "launch_g1_pose_h1_fused1d_ac:ok": 904,
+          "launch_g1_pose_soa_to_aos_t4_ac:ok": 41,
+          "launch_g1_s23_opt40_ac:ok": 673,
+          "launch_k13a_init_fit_ac:ok": 14,
+          "launch_k13c_val_masks_ac:ok": 9,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 19,
+          "launch_k14c_l2_dist_ac:ok": 8,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 365,
+          "launch_k5c_wolfe_update_best_ac:ok": 915,
+          "launch_k7_chol_ac:ok": 28,
+          "launch_lbfgs_fused1_dyn_ac:ok": 915
+        }
+      }
+    },
+    "PureCANN27": {
+      "repeats": 3,
+      "mean_ms": 208.363,
+      "sd_ms": 0.155,
+      "mean_list": [
+        208.472,
+        208.186,
+        208.431
+      ],
+      "p50_ms": 124.438,
+      "p95_ms": 507.57,
+      "verified": [
+        18,
+        18,
+        18
+      ],
+      "total": [
+        32,
+        32,
+        32
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ],
+      "replays": [
+        2195,
+        2195,
+        2195
+      ],
+      "captures": [
+        0,
+        0,
+        0
+      ],
+      "fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "ac_calls_r1": {
+        "backend": "cann",
+        "should_use_native_cann": true,
+        "should_use_native_cann_fallback_only": true,
+        "hf32_matmul": false,
+        "hf32_conv": false,
+        "hits": {
+          "launch_g1_fk_forward_soa_ac:ok": 1314,
+          "launch_g1_h4_pack_bmask_ac:ok": 673,
+          "launch_g1_h4_precompute_rad_ac:ok": 16,
+          "launch_g1_link_wrench_ac:ok": 934,
+          "launch_g1_pose_h1_fused1d_ac:ok": 904,
+          "launch_g1_pose_soa_to_aos_t4_ac:ok": 41,
+          "launch_g1_s23_opt40_ac:ok": 673,
+          "launch_k13a_init_fit_ac:ok": 14,
+          "launch_k13b_timeopt_status_copy_ac:ok": 9,
+          "launch_k13c_val_masks_ac:ok": 9,
+          "launch_k14b_tool_pose_conv_err_ac:ok": 19,
+          "launch_k14c_l2_dist_ac:ok": 8,
+          "launch_k14d_sc_binary_ac:ok": 75,
+          "launch_k5a_bspline_pack_ctrl_ac:ok": 365,
+          "launch_k5b_cat_sum_bh_ac:ok": 648,
+          "launch_k5c_wolfe_update_best_ac:ok": 915,
+          "launch_k7_chol_ac:ok": 28,
+          "launch_lbfgs_fused1_dyn_ac:ok": 915
+        }
+      }
+    }
+  },
+  "zero_triton": {
+    "ur10e": {
+      "ac0_torch": {
+        "robot": "ur10e.yml",
+        "mode": "ac0_torch",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "0",
+        "ascend_ac_backend": null,
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": true,
+            "first_ms": 2153.099,
+            "samples_ms": [
+              20.704,
+              20.875,
+              20.88,
+              20.855,
+              20.753
+            ],
+            "median_ms": 20.855,
+            "mean_ms": 20.813,
+            "min_ms": 20.704,
+            "position_error_max": 0.0,
+            "dof": 6,
+            "tool_frames": [
+              "tool0"
+            ]
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 12.99,
+            "first_ms": 1037.812,
+            "samples_ms": [
+              625.398,
+              941.409,
+              655.828,
+              616.806,
+              783.856
+            ],
+            "median_ms": 655.828,
+            "mean_ms": 724.66,
+            "min_ms": 616.806,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.725,
+            "timeopt_time_ms": 158.922,
+            "trajectory_source": "trajopt",
+            "dof": 6
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 21.6,
+            "first_ms": 989.821,
+            "samples_ms": [
+              665.105,
+              939.075,
+              644.409,
+              629.271,
+              790.895
+            ],
+            "median_ms": 665.105,
+            "mean_ms": 733.751,
+            "min_ms": 629.271,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.461,
+            "timeopt_time_ms": 178.204,
+            "trajectory_source": "trajopt",
+            "dof": 6
+          }
+        },
+        "npugraph": {
+          "attempted": 42.0,
+          "captured": 34.0,
+          "fallback": 8.0,
+          "capture_seconds": 5.4368676696904,
+          "capture_fallbacks": {
+            "BSplineTimeOptimalSeedFitter.BSplineTimeOptimalSeedFitter._fit_fixed_shape": {
+              "reason": "cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 2,
+              "attempted": 2
+            },
+            "_prepare_seed_trajectories.<locals>.prepare": {
+              "reason": "cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 4,
+              "attempted": 4
+            },
+            "TrajectoryTimeOpt.TrajectoryTimeOpt._timeopt": {
+              "reason": "cannrobo/backends/torch_ref/dynamics.py:167 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 2,
+              "attempted": 2
+            }
+          }
+        }
+      },
+      "ac1_vec": {
+        "robot": "ur10e.yml",
+        "mode": "ac1_vec",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "1",
+        "ascend_ac_backend": "vec",
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": true,
+            "first_ms": 1794.737,
+            "samples_ms": [
+              20.865,
+              20.696,
+              20.846,
+              20.83,
+              20.857
+            ],
+            "median_ms": 20.846,
+            "mean_ms": 20.819,
+            "min_ms": 20.696,
+            "position_error_max": 0.0,
+            "dof": 6,
+            "tool_frames": [
+              "tool0"
+            ]
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 15.73,
+            "first_ms": 779.323,
+            "samples_ms": [
+              531.13,
+              833.042,
+              525.56,
+              528.701,
+              693.44
+            ],
+            "median_ms": 531.13,
+            "mean_ms": 622.375,
+            "min_ms": 525.56,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.912,
+            "timeopt_time_ms": 4.407,
+            "trajectory_source": "trajopt",
+            "dof": 6
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 31.11,
+            "first_ms": 777.623,
+            "samples_ms": [
+              533.702,
+              834.1,
+              523.904,
+              524.0,
+              678.345
+            ],
+            "median_ms": 533.702,
+            "mean_ms": 618.81,
+            "min_ms": 523.904,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.945,
+            "timeopt_time_ms": 5.082,
+            "trajectory_source": "trajopt",
+            "dof": 6
+          }
+        },
+        "npugraph": {
+          "attempted": 42.0,
+          "captured": 42.0,
+          "fallback": 0.0,
+          "capture_seconds": 6.729138901922852,
+          "capture_fallbacks": {}
+        }
+      },
+      "ac1_simt": {
+        "robot": "ur10e.yml",
+        "mode": "ac1_simt",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "1",
+        "ascend_ac_backend": "simt",
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": true,
+            "first_ms": 1693.691,
+            "samples_ms": [
+              20.734,
+              20.626,
+              20.992,
+              20.829,
+              20.889
+            ],
+            "median_ms": 20.829,
+            "mean_ms": 20.814,
+            "min_ms": 20.626,
+            "position_error_max": 0.0,
+            "dof": 6,
+            "tool_frames": [
+              "tool0"
+            ]
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 11.93,
+            "first_ms": 768.788,
+            "samples_ms": [
+              528.308,
+              822.37,
+              522.871,
+              523.552,
+              681.528
+            ],
+            "median_ms": 528.308,
+            "mean_ms": 615.726,
+            "min_ms": 522.871,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.283,
+            "timeopt_time_ms": 4.089,
+            "trajectory_source": "trajopt",
+            "dof": 6
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 20.88,
+            "first_ms": 757.847,
+            "samples_ms": [
+              529.244,
+              822.891,
+              522.945,
+              521.277,
+              684.03
+            ],
+            "median_ms": 529.244,
+            "mean_ms": 616.077,
+            "min_ms": 521.277,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.401,
+            "timeopt_time_ms": 4.664,
+            "trajectory_source": "trajopt",
+            "dof": 6
+          }
+        },
+        "npugraph": {
+          "attempted": 42.0,
+          "captured": 42.0,
+          "fallback": 0.0,
+          "capture_seconds": 5.842287680134177,
+          "capture_fallbacks": {}
+        }
+      }
+    },
+    "franka": {
+      "ac0_torch": {
+        "robot": "franka.yml",
+        "mode": "ac0_torch",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "0",
+        "ascend_ac_backend": null,
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": true,
+            "first_ms": 1794.626,
+            "samples_ms": [
+              20.966,
+              20.722,
+              21.123,
+              21.288,
+              21.338
+            ],
+            "median_ms": 21.123,
+            "mean_ms": 21.087,
+            "min_ms": 20.722,
+            "position_error_max": 0.0,
+            "dof": 7,
+            "tool_frames": [
+              "panda_hand"
+            ]
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 11.34,
+            "first_ms": 980.092,
+            "samples_ms": [
+              665.463,
+              684.414,
+              698.231,
+              664.243,
+              660.169
+            ],
+            "median_ms": 665.463,
+            "mean_ms": 674.504,
+            "min_ms": 660.169,
+            "position_error_max": 0.0,
+            "solve_time_ms": 0.929,
+            "timeopt_time_ms": 144.627,
+            "trajectory_source": "trajopt",
+            "dof": 7
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 19.48,
+            "first_ms": 974.477,
+            "samples_ms": [
+              672.748,
+              697.582,
+              677.969,
+              676.453,
+              673.482
+            ],
+            "median_ms": 676.453,
+            "mean_ms": 679.647,
+            "min_ms": 672.748,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.242,
+            "timeopt_time_ms": 157.183,
+            "trajectory_source": "trajopt",
+            "dof": 7
+          }
+        },
+        "npugraph": {
+          "attempted": 42.0,
+          "captured": 34.0,
+          "fallback": 8.0,
+          "capture_seconds": 5.239091436844319,
+          "capture_fallbacks": {
+            "BSplineTimeOptimalSeedFitter.BSplineTimeOptimalSeedFitter._fit_fixed_shape": {
+              "reason": "cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 2,
+              "attempted": 2
+            },
+            "_prepare_seed_trajectories.<locals>.prepare": {
+              "reason": "cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 4,
+              "attempted": 4
+            },
+            "TrajectoryTimeOpt.TrajectoryTimeOpt._timeopt": {
+              "reason": "cannrobo/backends/torch_ref/dynamics.py:167 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 2,
+              "attempted": 2
+            }
+          }
+        }
+      },
+      "ac1_vec": {
+        "robot": "franka.yml",
+        "mode": "ac1_vec",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "1",
+        "ascend_ac_backend": "vec",
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": true,
+            "first_ms": 1792.697,
+            "samples_ms": [
+              20.978,
+              20.868,
+              20.928,
+              21.229,
+              21.075
+            ],
+            "median_ms": 20.978,
+            "mean_ms": 21.016,
+            "min_ms": 20.868,
+            "position_error_max": 0.0,
+            "dof": 7,
+            "tool_frames": [
+              "panda_hand"
+            ]
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 11.21,
+            "first_ms": 818.827,
+            "samples_ms": [
+              572.003,
+              586.483,
+              574.646,
+              575.742,
+              573.437
+            ],
+            "median_ms": 574.646,
+            "mean_ms": 576.462,
+            "min_ms": 572.003,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.973,
+            "timeopt_time_ms": 4.046,
+            "trajectory_source": "trajopt",
+            "dof": 7
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 19.36,
+            "first_ms": 812.133,
+            "samples_ms": [
+              572.342,
+              577.795,
+              575.537,
+              575.183,
+              573.594
+            ],
+            "median_ms": 575.183,
+            "mean_ms": 574.89,
+            "min_ms": 572.342,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.028,
+            "timeopt_time_ms": 4.558,
+            "trajectory_source": "trajopt",
+            "dof": 7
+          }
+        },
+        "npugraph": {
+          "attempted": 42.0,
+          "captured": 42.0,
+          "fallback": 0.0,
+          "capture_seconds": 5.674284051638097,
+          "capture_fallbacks": {}
+        }
+      },
+      "ac1_simt": {
+        "robot": "franka.yml",
+        "mode": "ac1_simt",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "1",
+        "ascend_ac_backend": "simt",
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": true,
+            "first_ms": 1836.682,
+            "samples_ms": [
+              21.039,
+              20.884,
+              21.288,
+              21.051,
+              21.066
+            ],
+            "median_ms": 21.051,
+            "mean_ms": 21.066,
+            "min_ms": 20.884,
+            "position_error_max": 0.0,
+            "dof": 7,
+            "tool_frames": [
+              "panda_hand"
+            ]
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 11.71,
+            "first_ms": 838.877,
+            "samples_ms": [
+              572.718,
+              595.718,
+              577.653,
+              583.302,
+              574.92
+            ],
+            "median_ms": 577.653,
+            "mean_ms": 580.862,
+            "min_ms": 572.718,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.172,
+            "timeopt_time_ms": 4.029,
+            "trajectory_source": "trajopt",
+            "dof": 7
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 21.17,
+            "first_ms": 819.562,
+            "samples_ms": [
+              575.66,
+              575.148,
+              574.652,
+              575.305,
+              572.209
+            ],
+            "median_ms": 575.148,
+            "mean_ms": 574.595,
+            "min_ms": 572.209,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.016,
+            "timeopt_time_ms": 4.468,
+            "trajectory_source": "trajopt",
+            "dof": 7
+          }
+        },
+        "npugraph": {
+          "attempted": 42.0,
+          "captured": 42.0,
+          "fallback": 0.0,
+          "capture_seconds": 6.604193318169564,
+          "capture_fallbacks": {}
+        }
+      }
+    },
+    "dual_ur10e": {
+      "ac0_torch": {
+        "robot": "dual_ur10e.yml",
+        "mode": "ac0_torch",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "0",
+        "ascend_ac_backend": null,
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": false,
+            "error": "RuntimeError: shape '[1, 3]' is invalid for input of size 6"
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 12.84,
+            "first_ms": 1759.193,
+            "samples_ms": [
+              1396.013,
+              1338.913,
+              748.167,
+              1582.143,
+              1597.961
+            ],
+            "median_ms": 1396.013,
+            "mean_ms": 1332.639,
+            "min_ms": 748.167,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.596,
+            "timeopt_time_ms": 178.945,
+            "trajectory_source": "trajopt",
+            "dof": 12
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 20.74,
+            "first_ms": 1705.72,
+            "samples_ms": [
+              1395.918,
+              1370.06,
+              757.408,
+              1605.432,
+              1652.913
+            ],
+            "median_ms": 1395.918,
+            "mean_ms": 1356.346,
+            "min_ms": 757.408,
+            "position_error_max": 0.0,
+            "solve_time_ms": 1.452,
+            "timeopt_time_ms": 182.77,
+            "trajectory_source": "trajopt",
+            "dof": 12
+          }
+        },
+        "npugraph": {
+          "attempted": 38.0,
+          "captured": 30.0,
+          "fallback": 8.0,
+          "capture_seconds": 5.436645430512726,
+          "capture_fallbacks": {
+            "BSplineTimeOptimalSeedFitter.BSplineTimeOptimalSeedFitter._fit_fixed_shape": {
+              "reason": "cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 2,
+              "attempted": 2
+            },
+            "_prepare_seed_trajectories.<locals>.prepare": {
+              "reason": "cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 4,
+              "attempted": 4
+            },
+            "TrajectoryTimeOpt.TrajectoryTimeOpt._timeopt": {
+              "reason": "cannrobo/backends/torch_ref/dynamics.py:167 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: device error type 0, error code is 107030",
+              "failed": 2,
+              "attempted": 2
+            }
+          }
+        }
+      },
+      "ac1_vec": {
+        "robot": "dual_ur10e.yml",
+        "mode": "ac1_vec",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "1",
+        "ascend_ac_backend": "vec",
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": false,
+            "error": "RuntimeError: shape '[1, 3]' is invalid for input of size 6"
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 14.54,
+            "first_ms": 1693.492,
+            "samples_ms": [
+              1332.904,
+              1283.238,
+              630.172,
+              1426.612,
+              1503.647
+            ],
+            "median_ms": 1332.904,
+            "mean_ms": 1235.314,
+            "min_ms": 630.172,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.734,
+            "timeopt_time_ms": 4.991,
+            "trajectory_source": "trajopt",
+            "dof": 12
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 23.33,
+            "first_ms": 1607.153,
+            "samples_ms": [
+              1301.739,
+              1249.07,
+              628.632,
+              1460.949,
+              1457.666
+            ],
+            "median_ms": 1301.739,
+            "mean_ms": 1219.611,
+            "min_ms": 628.632,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.111,
+            "timeopt_time_ms": 4.683,
+            "trajectory_source": "trajopt",
+            "dof": 12
+          }
+        },
+        "npugraph": {
+          "attempted": 38.0,
+          "captured": 38.0,
+          "fallback": 0.0,
+          "capture_seconds": 6.374573000241071,
+          "capture_fallbacks": {}
+        }
+      },
+      "ac1_simt": {
+        "robot": "dual_ur10e.yml",
+        "mode": "ac1_simt",
+        "triton_blocked": true,
+        "pypto_env": "0",
+        "ascend_ac_env": "1",
+        "ascend_ac_backend": "simt",
+        "precision": "FP32",
+        "hf32": false,
+        "workloads": {
+          "ik_seeds_32": {
+            "ok": false,
+            "error": "RuntimeError: shape '[1, 3]' is invalid for input of size 6"
+          },
+          "plan_pose_timeopt": {
+            "ok": true,
+            "setup_s": 11.4,
+            "first_ms": 1530.596,
+            "samples_ms": [
+              1285.025,
+              1236.702,
+              623.783,
+              1452.334,
+              1459.934
+            ],
+            "median_ms": 1285.025,
+            "mean_ms": 1211.556,
+            "min_ms": 623.783,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.198,
+            "timeopt_time_ms": 4.291,
+            "trajectory_source": "trajopt",
+            "dof": 12
+          },
+          "plan_pose_timeopt_invdyn": {
+            "ok": true,
+            "setup_s": 20.66,
+            "first_ms": 1491.055,
+            "samples_ms": [
+              1275.387,
+              1228.201,
+              624.02,
+              1431.217,
+              1442.197
+            ],
+            "median_ms": 1275.387,
+            "mean_ms": 1200.204,
+            "min_ms": 624.02,
+            "position_error_max": 0.0,
+            "solve_time_ms": 2.146,
+            "timeopt_time_ms": 5.047,
+            "trajectory_source": "trajopt",
+            "dof": 12
+          }
+        },
+        "npugraph": {
+          "attempted": 38.0,
+          "captured": 38.0,
+          "fallback": 0.0,
+          "capture_seconds": 5.6385869812220335,
+          "capture_fallbacks": {}
+        }
+      }
+    }
+  },
+  "existing10_standalone": [
+    {
+      "kernel": "k4_lbfgs_chomp",
+      "max_err": 2.384185791015625e-07,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 13.299,
+      "ac_us": 18.705,
+      "speedup_vs_triton": 0.711,
+      "ac_wins": "0/21"
+    },
+    {
+      "kernel": "k5b_cat_sum_bh",
+      "max_err": 2.86102294921875e-06,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 4.805,
+      "ac_us": 5.301,
+      "speedup_vs_triton": 0.907,
+      "ac_wins": "0/21"
+    },
+    {
+      "kernel": "k5c_wolfe_update_best",
+      "max_err": 0.0,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 12.808,
+      "ac_us": 9.417,
+      "speedup_vs_triton": 1.36,
+      "ac_wins": "21/21"
+    },
+    {
+      "kernel": "k7_chol_F16",
+      "max_err": 3.5762786865234375e-07,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 103.106,
+      "ac_us": 31.841,
+      "speedup_vs_triton": 3.238,
+      "ac_wins": "21/21"
+    },
+    {
+      "kernel": "k8_self_min_dist_soa",
+      "max_err": 2.9802322387695312e-08,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 6.512,
+      "ac_us": 15.339,
+      "speedup_vs_triton": 0.425,
+      "ac_wins": "0/21"
+    },
+    {
+      "kernel": "g1_h4_precompute_rad",
+      "max_err": 0.0,
+      "tol": 1e-06,
+      "parity_ok": true,
+      "triton_us": 1.128,
+      "ac_us": 1.251,
+      "speedup_vs_triton": 0.902,
+      "ac_wins": "0/21"
+    },
+    {
+      "kernel": "g1_h4_pack_bmask",
+      "max_err": 0.0,
+      "tol": 1e-05,
+      "parity_ok": true,
+      "triton_us": 21.949,
+      "ac_us": 38.129,
+      "speedup_vs_triton": 0.576,
+      "ac_wins": "1/21"
+    },
+    {
+      "kernel": "g1_s23_opt40_cb1",
+      "max_err": 1.862645149230957e-08,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 12.082,
+      "ac_us": 10.686,
+      "speedup_vs_triton": 1.131,
+      "ac_wins": "21/21"
+    },
+    {
+      "kernel": "g1_s23_opt40_cb0",
+      "max_err": 1.862645149230957e-08,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 15.752,
+      "ac_us": 13.247,
+      "speedup_vs_triton": 1.189,
+      "ac_wins": "21/21"
+    },
+    {
+      "kernel": "g1_link_wrench",
+      "max_err": 2.86102294921875e-06,
+      "tol": 0.0001,
+      "parity_ok": true,
+      "triton_us": 9.594,
+      "ac_us": 10.739,
+      "speedup_vs_triton": 0.893,
+      "ac_wins": "0/21"
+    },
+    {
+      "kernel": "g1_pose_soa_to_aos_t4",
+      "max_err": 0.0,
+      "tol": 0.0,
+      "parity_ok": true,
+      "triton_us": 7.717,
+      "ac_us": 5.111,
+      "speedup_vs_triton": 1.51,
+      "ac_wins": "21/21"
+    }
+  ]
+}

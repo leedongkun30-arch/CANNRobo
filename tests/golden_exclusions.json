@@ -1,0 +1,10 @@
+{
+  "_说明": "数值上不可判定的 golden 用例。键为 <数据集>/<算子>/<序号>，值是排除理由。排除不是放宽容差：每一条都要能说清为什么任何确定性实现都无法与 golden 对齐。",
+  "franka_v4/kinematics.launch_kinematics_link_wrench_backward/22": "病态用例：球体梯度幅值 4.05e7，失败元素真值≈1e-10（关节轴与子树 wrench 近乎正交，1e6~1e7 量级项精确抵消）。golden 自身由 shared memory atomicAdd 累加、顺序不定，给出 0.1 量级的 fp32 噪声，在 H200 上也不可逐 bit 复现；本后端 fp32 给 0.09，fp64 给≈0。其余 23 例（含 |grad|=5e3 的 12 例）通过。",
+  "franka_v4/kinematics.launch_kinematics_link_wrench_backward/23": "同 22：球体梯度幅值 1.62e7 的病态抵消用例。",
+  "franka_v7/kinematics.launch_kinematics_link_wrench_backward/20": "与 franka_v4 的 22 号是同一份输入（录制去重后重编号）：球体梯度幅值 4.05e7，4/6804 个元素真值≈1e-10 的大项抵消。本后端给出的值全是 1/128 的整数倍（0.09375、0.078125…），即 fp32 在 1e7 量级的舍入残渣；golden 由 atomicAdd 累加、顺序不定，给 0.1006 等同量级噪声。其余 22 例通过。",
+  "franka_v10_dyn/dynamics.launch_rnea_forward/1": "大项抵消：forward_cache 里 batch 9 根 link 的 f[4]（y 向力）真值 5.70e-3，是自身项 +0.1385 与子 link 传上来的 -0.1328 之差，而后者本身又是 link 1 线力 (98.8, -72.4, -0.133) 经 R 行 (−4e-12, 2.6e-12, 1) 投影的轴向小残差——fp32 在 1e2 量级的舍入噪声约 1e-5，恰等于该元素的允许误差 1.06e-5。以本后端 fp64 复算为真值 0.00569957：golden 偏 +1.16e-5，本后端 cpu fp32 偏 +1.3e-6、mps fp32 偏 −6.7e-6；golden 自身偏差最大，fp32 下任何求和顺序不同的实现都无法稳定落在容差内（cpu 恰在 0.97 倍处通过，mps 1.7 倍）。其余 3583/3584 个元素及 tau 全部通过，另外两例全通过。",
+  "franka_v7/kinematics.launch_kinematics_link_wrench_backward/21": "与 franka_v4 的 23 号是同一份输入（球体梯度幅值 1.62e7）：4/6804 个元素是大项抵消的fp32 舍入残渣（本后端值为 1/32 的整数倍），golden 为 atomicAdd 顺序噪声。",
+  "franka_v8b/kinematics.launch_kinematics_link_wrench_backward/10": "pose 规划里球体梯度幅值 3.66e7 的那次反向，与 franka_v4 的 22/23 号同一类病态输入：2/6804 个元素是大项抵消的 fp32 舍入残渣（本后端 0.01953125 = 5/256，golden 0.01864），golden 由 atomicAdd 顺序噪声决定，确定性实现无法在 atol=1e-4 下对齐。其余 6802 个元素与另 22 例通过。",
+  "franka_v8b/kinematics.launch_kinematics_link_wrench_backward/11": "同上一条（pose 规划里的第二次大幅值反向，球体梯度幅值 1.46e+07）：3/6804 个元素是大项抵消的 fp32 舍入残渣（本后端 0.125，golden 0.11827），golden 为 atomicAdd 顺序噪声。"
+}

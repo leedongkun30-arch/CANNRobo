@@ -1,0 +1,477 @@
+{
+  "experiment": "EXP-3",
+  "EAGER_REASON": "capture-vs-op ablation",
+  "arms": {
+    "ctrl_torch_ref_graph": {
+      "meta": {
+        "device": "npu",
+        "torch": "2.10.0+cpu",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "macos": "",
+        "mps_fallback_env": "0",
+        "gpu": null,
+        "cuda_graph": true,
+        "timestamp": "2026-12-30 15:05:20",
+        "graph_backend": "npugraph",
+        "runtime_cuda_graphs": true,
+        "npugraph_available": true,
+        "npugraph_missing_attrs": [],
+        "npugraph_capture_fallbacks": {
+          "BSplineTimeOptimalSeedFitter.BSplineTimeOptimalSeedFitter._fit_fixed_shape": {
+            "reason": "cannrobo/src/cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: aclrtMemcpy, error code is 107030",
+            "failed": 2,
+            "attempted": 2
+          },
+          "_prepare_seed_trajectories.<locals>.prepare": {
+            "reason": "cannrobo/src/cannrobo/backends/torch_ref/trajectory_seed_fitter.py:337 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: aclrtMemcpy, error code is 107030",
+            "failed": 4,
+            "attempted": 4
+          },
+          "TrajectoryTimeOpt.TrajectoryTimeOpt._timeopt": {
+            "reason": "cannrobo/src/cannrobo/backends/torch_ref/dynamics.py:167 -> copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:55 NPU function error: aclrtMemcpy, error code is 107030",
+            "failed": 2,
+            "attempted": 2
+          }
+        },
+        "npugraph_attempted": 38.0,
+        "npugraph_captured": 30.0,
+        "npugraph_fallback": 8.0,
+        "npugraph_capture_seconds": 5.0747508010827005,
+        "visible_devices": "3",
+        "pypto_env": "0",
+        "torch_npu": "2.10.0.post4",
+        "npu_name": "Ascend950PR",
+        "pypto_available": false,
+        "pypto_dispatching": false
+      },
+      "args": {
+        "device": "npu",
+        "cuda_graph": "1",
+        "workloads": [
+          "plan_pose_timeopt",
+          "plan_pose_timeopt_invdyn"
+        ],
+        "repeat": 3,
+        "profile_runs": 1,
+        "breakdown": false,
+        "count": false,
+        "mps_fallback": "0",
+        "out": "exp3_runs/ctrl_torch_ref_graph.json",
+        "compare": null
+      },
+      "workloads": {
+        "plan_pose_timeopt": {
+          "name": "plan_pose_timeopt",
+          "device": "npu",
+          "setup_s": 14.138926723971963,
+          "first_ms": 1115.9643223509192,
+          "first_ok": true,
+          "samples_ms": [
+            723.0473402887583,
+            711.417896207422,
+            715.6907310709357
+          ],
+          "median_ms": 715.6907310709357,
+          "min_ms": 711.417896207422,
+          "max_ms": 723.0473402887583,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": false,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1.406869851052761,
+            "timeopt_time_ms": 165.92317400500178,
+            "trajectory_source": "trajopt"
+          }
+        },
+        "plan_pose_timeopt_invdyn": {
+          "name": "plan_pose_timeopt_invdyn",
+          "device": "npu",
+          "setup_s": 20.401418125722557,
+          "first_ms": 1030.805406626314,
+          "first_ok": true,
+          "samples_ms": [
+            729.2461930774152,
+            736.6878590546548,
+            730.2281237207353
+          ],
+          "median_ms": 730.2281237207353,
+          "min_ms": 729.2461930774152,
+          "max_ms": 736.6878590546548,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": true,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1.0944311507046223,
+            "timeopt_time_ms": 178.008743096143,
+            "trajectory_source": "trajopt"
+          }
+        }
+      }
+    },
+    "ascend_ac_vec_eager": {
+      "meta": {
+        "device": "npu",
+        "torch": "2.10.0+cpu",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "macos": "",
+        "mps_fallback_env": "0",
+        "gpu": null,
+        "cuda_graph": false,
+        "timestamp": "2026-12-30 15:06:30",
+        "graph_backend": null,
+        "runtime_cuda_graphs": false,
+        "npugraph_available": true,
+        "npugraph_missing_attrs": [],
+        "npugraph_capture_fallbacks": {},
+        "npugraph_attempted": 0.0,
+        "npugraph_captured": 0.0,
+        "npugraph_fallback": 0.0,
+        "npugraph_capture_seconds": 0.0,
+        "visible_devices": "3",
+        "pypto_env": "0",
+        "torch_npu": "2.10.0.post4",
+        "npu_name": "Ascend950PR",
+        "pypto_available": false,
+        "pypto_dispatching": false
+      },
+      "args": {
+        "device": "npu",
+        "cuda_graph": "0",
+        "workloads": [
+          "plan_pose_timeopt",
+          "plan_pose_timeopt_invdyn"
+        ],
+        "repeat": 3,
+        "profile_runs": 1,
+        "breakdown": false,
+        "count": false,
+        "mps_fallback": "0",
+        "out": "exp3_runs/ascend_ac_vec_eager.json",
+        "compare": null
+      },
+      "workloads": {
+        "plan_pose_timeopt": {
+          "name": "plan_pose_timeopt",
+          "device": "npu",
+          "setup_s": 7.945129826199263,
+          "first_ms": 1182.2337908670306,
+          "first_ok": true,
+          "samples_ms": [
+            1168.921043165028,
+            1523.268354125321,
+            1534.2769376002252
+          ],
+          "median_ms": 1523.268354125321,
+          "min_ms": 1168.921043165028,
+          "max_ms": 1534.2769376002252,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": false,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1321.585251018405,
+            "timeopt_time_ms": 137.0533350855112,
+            "trajectory_source": "trajopt"
+          }
+        },
+        "plan_pose_timeopt_invdyn": {
+          "name": "plan_pose_timeopt_invdyn",
+          "device": "npu",
+          "setup_s": 11.006780192721635,
+          "first_ms": 1503.3430736511946,
+          "first_ok": true,
+          "samples_ms": [
+            1478.2026042230427,
+            1474.0838990546763,
+            1481.0022208839655
+          ],
+          "median_ms": 1478.2026042230427,
+          "min_ms": 1474.0838990546763,
+          "max_ms": 1481.0022208839655,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": true,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1284.985952079296,
+            "timeopt_time_ms": 129.5937206596136,
+            "trajectory_source": "trajopt"
+          }
+        }
+      }
+    },
+    "ascend_ac_simt_eager": {
+      "meta": {
+        "device": "npu",
+        "torch": "2.10.0+cpu",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "macos": "",
+        "mps_fallback_env": "0",
+        "gpu": null,
+        "cuda_graph": false,
+        "timestamp": "2026-12-30 15:07:10",
+        "graph_backend": null,
+        "runtime_cuda_graphs": false,
+        "npugraph_available": true,
+        "npugraph_missing_attrs": [],
+        "npugraph_capture_fallbacks": {},
+        "npugraph_attempted": 0.0,
+        "npugraph_captured": 0.0,
+        "npugraph_fallback": 0.0,
+        "npugraph_capture_seconds": 0.0,
+        "visible_devices": "3",
+        "pypto_env": "0",
+        "torch_npu": "2.10.0.post4",
+        "npu_name": "Ascend950PR",
+        "pypto_available": false,
+        "pypto_dispatching": false
+      },
+      "args": {
+        "device": "npu",
+        "cuda_graph": "0",
+        "workloads": [
+          "plan_pose_timeopt",
+          "plan_pose_timeopt_invdyn"
+        ],
+        "repeat": 3,
+        "profile_runs": 1,
+        "breakdown": false,
+        "count": false,
+        "mps_fallback": "0",
+        "out": "exp3_runs/ascend_ac_simt_eager.json",
+        "compare": null
+      },
+      "workloads": {
+        "plan_pose_timeopt": {
+          "name": "plan_pose_timeopt",
+          "device": "npu",
+          "setup_s": 4.895036024041474,
+          "first_ms": 1202.4650806561112,
+          "first_ok": true,
+          "samples_ms": [
+            1195.5801798030734,
+            1456.5868293866515,
+            1598.4146702103317
+          ],
+          "median_ms": 1456.5868293866515,
+          "min_ms": 1195.5801798030734,
+          "max_ms": 1598.4146702103317,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": false,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1384.665256831795,
+            "timeopt_time_ms": 141.04910427704453,
+            "trajectory_source": "trajopt"
+          }
+        },
+        "plan_pose_timeopt_invdyn": {
+          "name": "plan_pose_timeopt_invdyn",
+          "device": "npu",
+          "setup_s": 3.1328441970981658,
+          "first_ms": 1585.7155919075012,
+          "first_ok": true,
+          "samples_ms": [
+            1352.975889109075,
+            1225.3235690295696,
+            1560.146070085466
+          ],
+          "median_ms": 1352.975889109075,
+          "min_ms": 1225.3235690295696,
+          "max_ms": 1560.146070085466,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": true,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1356.637278571725,
+            "timeopt_time_ms": 139.75788792595267,
+            "trajectory_source": "trajopt"
+          }
+        }
+      }
+    },
+    "ascend_ac_vec_graph": {
+      "meta": {
+        "device": "npu",
+        "torch": "2.10.0+cpu",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "macos": "",
+        "mps_fallback_env": "0",
+        "gpu": null,
+        "cuda_graph": true,
+        "timestamp": "2026-12-30 15:07:38",
+        "graph_backend": "npugraph",
+        "runtime_cuda_graphs": true,
+        "npugraph_available": true,
+        "npugraph_missing_attrs": [],
+        "npugraph_capture_fallbacks": {},
+        "npugraph_attempted": 38.0,
+        "npugraph_captured": 38.0,
+        "npugraph_fallback": 0.0,
+        "npugraph_capture_seconds": 5.781902278773487,
+        "visible_devices": "3",
+        "pypto_env": "0",
+        "torch_npu": "2.10.0.post4",
+        "npu_name": "Ascend950PR",
+        "pypto_available": false,
+        "pypto_dispatching": false
+      },
+      "args": {
+        "device": "npu",
+        "cuda_graph": "1",
+        "workloads": [
+          "plan_pose_timeopt",
+          "plan_pose_timeopt_invdyn"
+        ],
+        "repeat": 3,
+        "profile_runs": 1,
+        "breakdown": false,
+        "count": false,
+        "mps_fallback": "0",
+        "out": "exp3_runs/ascend_ac_vec_graph.json",
+        "compare": null
+      },
+      "workloads": {
+        "plan_pose_timeopt": {
+          "name": "plan_pose_timeopt",
+          "device": "npu",
+          "setup_s": 11.938943750225008,
+          "first_ms": 827.1067007444799,
+          "first_ok": true,
+          "samples_ms": [
+            598.0002451688051,
+            607.1088002063334,
+            600.9676828980446
+          ],
+          "median_ms": 600.9676828980446,
+          "min_ms": 598.0002451688051,
+          "max_ms": 607.1088002063334,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": false,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1.7612692900002003,
+            "timeopt_time_ms": 3.410962875932455,
+            "trajectory_source": "trajopt"
+          }
+        },
+        "plan_pose_timeopt_invdyn": {
+          "name": "plan_pose_timeopt_invdyn",
+          "device": "npu",
+          "setup_s": 21.51121826702729,
+          "first_ms": 830.3495021536946,
+          "first_ok": true,
+          "samples_ms": [
+            598.3690982684493,
+            600.5629659630358,
+            602.4675820954144
+          ],
+          "median_ms": 600.5629659630358,
+          "min_ms": 598.3690982684493,
+          "max_ms": 602.4675820954144,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": true,
+            "mesh_obstacle": false,
+            "solve_time_ms": 2.0330282859504223,
+            "timeopt_time_ms": 4.465685226023197,
+            "trajectory_source": "trajopt"
+          }
+        }
+      }
+    },
+    "ascend_ac_simt_graph": {
+      "meta": {
+        "device": "npu",
+        "torch": "2.10.0+cpu",
+        "python": "3.12.3",
+        "machine": "x86_64",
+        "macos": "",
+        "mps_fallback_env": "0",
+        "gpu": null,
+        "cuda_graph": true,
+        "timestamp": "2026-12-30 15:08:25",
+        "graph_backend": "npugraph",
+        "runtime_cuda_graphs": true,
+        "npugraph_available": true,
+        "npugraph_missing_attrs": [],
+        "npugraph_capture_fallbacks": {},
+        "npugraph_attempted": 38.0,
+        "npugraph_captured": 38.0,
+        "npugraph_fallback": 0.0,
+        "npugraph_capture_seconds": 5.915504709817469,
+        "visible_devices": "3",
+        "pypto_env": "0",
+        "torch_npu": "2.10.0.post4",
+        "npu_name": "Ascend950PR",
+        "pypto_available": false,
+        "pypto_dispatching": false
+      },
+      "args": {
+        "device": "npu",
+        "cuda_graph": "1",
+        "workloads": [
+          "plan_pose_timeopt",
+          "plan_pose_timeopt_invdyn"
+        ],
+        "repeat": 3,
+        "profile_runs": 1,
+        "breakdown": false,
+        "count": false,
+        "mps_fallback": "0",
+        "out": "exp3_runs/ascend_ac_simt_graph.json",
+        "compare": null
+      },
+      "workloads": {
+        "plan_pose_timeopt": {
+          "name": "plan_pose_timeopt",
+          "device": "npu",
+          "setup_s": 11.691171010956168,
+          "first_ms": 823.756508063525,
+          "first_ok": true,
+          "samples_ms": [
+            598.5115119256079,
+            608.0889590084553,
+            601.4252989552915
+          ],
+          "median_ms": 601.4252989552915,
+          "min_ms": 598.5115119256079,
+          "max_ms": 608.0889590084553,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": false,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1.9518262706696987,
+            "timeopt_time_ms": 3.7146592512726784,
+            "trajectory_source": "trajopt"
+          }
+        },
+        "plan_pose_timeopt_invdyn": {
+          "name": "plan_pose_timeopt_invdyn",
+          "device": "npu",
+          "setup_s": 21.368037757929415,
+          "first_ms": 813.0071233026683,
+          "first_ok": true,
+          "samples_ms": [
+            598.6896581016481,
+            600.2385299652815,
+            601.6235570423305
+          ],
+          "median_ms": 600.2385299652815,
+          "min_ms": 598.6896581016481,
+          "max_ms": 601.6235570423305,
+          "ok": true,
+          "info": {
+            "inverse_dynamics": true,
+            "mesh_obstacle": false,
+            "solve_time_ms": 1.9729887135326862,
+            "timeopt_time_ms": 4.2789652943611145,
+            "trajectory_source": "trajopt"
+          }
+        }
+      }
+    }
+  }
+}

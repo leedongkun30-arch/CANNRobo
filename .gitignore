@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# golden 数据体积大，不入库；用 provenance.json 记录来源，按需重新导出
+/golden/
+
+# 编译产物
+*.metallib
+*.so
+*.o
+
+# 裁剪版 golden（从 /golden/ 派生，用于带宽受限的远端机器）
+/golden_min/

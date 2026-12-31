@@ -1,0 +1,25 @@
+{
+  "rnea_kernel_only": {
+    "32": {
+      "vec_simd_konly_us": 50.766,
+      "simt32_konly_us": 31.376,
+      "simt128_konly_us": 31.137
+    },
+    "256": {
+      "vec_simd_konly_us": 50.88,
+      "simt32_konly_us": 32.092,
+      "simt128_konly_us": 35.174
+    },
+    "1024": {
+      "vec_simd_konly_us": 51.579,
+      "simt32_konly_us": 32.952,
+      "simt128_konly_us": 36.029
+    },
+    "4096": {
+      "vec_simd_konly_us": 140.535,
+      "simt32_konly_us": 83.318,
+      "simt128_konly_us": 36.892
+    }
+  },
+  "msprof_cores": []
+}

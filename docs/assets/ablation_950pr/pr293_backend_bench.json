@@ -1,0 +1,44 @@
+{
+  "note": "Historical pre-tiling vec32 benchmark (TILE=32 at B>=65 under-utilized 4/56 cores). For fair-tiled vec8/vec64/vec128 and capture-isolation measurements, see exp2_simt_vs_fair_vec.json and exp3_npugraph_capture_isolation.json.",
+  "default_backend": "simt",
+  "seed_fitter": {
+    "14x12x6": {
+      "simt_us": 18.37,
+      "vec_us": 30.84,
+      "speedup": 1.68,
+      "simt_vs_vec_max_diff": 4.470348358154297e-08
+    },
+    "224x16x6": {
+      "simt_us": 24.34,
+      "vec_us": 94.93,
+      "speedup": 3.9,
+      "simt_vs_vec_max_diff": 1.1920928955078125e-07
+    },
+    "96x28x8": {
+      "simt_us": 47.14,
+      "vec_us": 201.7,
+      "speedup": 4.28,
+      "simt_vs_vec_max_diff": 1.1920928955078125e-07
+    }
+  },
+  "timeopt_correct": {
+    "7": {
+      "factor_simt_us": 20.71,
+      "factor_vec_us": 71.73,
+      "factor_speedup": 3.46,
+      "correct_simt_us": 13.32,
+      "correct_vec_us": 39.39,
+      "correct_speedup": 2.96,
+      "correct_diff": 5.960464477539063e-08
+    },
+    "128": {
+      "factor_simt_us": 24.1,
+      "factor_vec_us": 179.93,
+      "factor_speedup": 7.47,
+      "correct_simt_us": 18.04,
+      "correct_vec_us": 110.35,
+      "correct_speedup": 6.12,
+      "correct_diff": 8.940696716308594e-08
+    }
+  }
+}

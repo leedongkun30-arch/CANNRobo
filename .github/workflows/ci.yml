@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pytest ruff
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . --no-deps
+      - name: Syntax & source-hash integrity check
+        run: |
+          python -m compileall -q src/cannrobo src/ascend_motion
+          PYTHONPATH=src:. pytest -q tests/test_ascend_ac_banded_cholesky.py tests/test_ascend_ac_dynamics.py -k "not parity and not stride32 and not npugraph"
+      - name: Run CPU unit tests
+        run: |
+          PYTHONPATH=src:. pytest -q tests/test_fminmax.py tests/test_geometry_aabb.py tests/test_lbfgs_compact.py tests/test_dynamics_selfcheck.py
+          PYTHONPATH=src:. pytest -q tests/test_install.py -k "not implementation_modules and not upstream and not injected"

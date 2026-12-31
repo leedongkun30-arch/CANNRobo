@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CANNRobo: Zero-Fork Robotic Motion Planning for cuRobo V2 on Ascend NPUs</title>
+  <meta name="description" content="Zero-fork robotic motion planning for cuRobo V2 on Huawei Ascend 950PR NPUs via native Ascend C (Hardware SIMT &amp; Vector SIMD), PyPTO-Pro, and zero-fallback NPUGraph execution.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-tint: #f8fafc;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --btn-dark: #1f2937;
+      --btn-dark-hover: #111827;
+      --btn-disabled-bg: #f3f4f6;
+      --btn-disabled-text: #9ca3af;
+      --btn-disabled-border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-warm: #d97706;
+      --accent-warm-bg: #fffbeb;
+      --accent-warm-border: #fde68a;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --serif: "Charter", "Georgia", "Cambria", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle top bar */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .topnav-brand {
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+    }
+    .topnav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .topnav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .topnav-links a:hover { color: var(--ink); }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .narrow {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Paper Hero Header (Nerfies / Academic style) */
+    .paper-header {
+      padding: 54px 0 30px;
+      text-align: center;
+    }
+    .venue-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .paper-title {
+      font-size: clamp(28px, 4.2vw, 42px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 0 auto 18px;
+      max-width: 860px;
+    }
+    .paper-authors {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .paper-affil {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+    }
+
+    /* Academic Pill Action Links (arXiv / GitHub / GitCode / Hugging Face / Recipe) */
+    .link-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--btn-dark);
+      color: #ffffff;
+      border: 1px solid var(--btn-dark);
+      transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
+    }
+    .pill:hover {
+      background: var(--btn-dark-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+    }
+    .pill svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .pill-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .pill-secondary:hover {
+      background: var(--bg-tint);
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(17, 24, 39, 0.08);
+    }
+    /* Grayed-out / Disabled Pills for arXiv and Hugging Face */
+    .pill-disabled {
+      background: var(--btn-disabled-bg);
+      color: var(--btn-disabled-text);
+      border: 1px solid var(--btn-disabled-border);
+      cursor: not-allowed;
+      pointer-events: none;
+      user-select: none;
+      box-shadow: none;
+    }
+    .pill-disabled svg { opacity: 0.55; }
+    .pill-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #6b7280;
+      letter-spacing: 0.01em;
+    }
+
+    /* Teaser Section */
+    .teaser-wrap {
+      padding: 14px 0 40px;
+    }
+    .teaser-frame {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+      text-align: center;
+    }
+    .teaser-frame img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .teaser-caption {
+      margin: 14px auto 0;
+      max-width: 860px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      text-align: left;
+      line-height: 1.6;
+    }
+    .teaser-caption strong { color: var(--ink); }
+
+    /* Clean 4-Metric Strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .metric-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .metric-box.featured {
+      background: var(--accent-warm-bg);
+      border-color: var(--accent-warm-border);
+    }
+    .metric-num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .metric-box.featured .metric-num { color: #b45309; }
+    .metric-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Banded Sections */
+    .band {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 52px;
+    }
+    .band.tinted {
+      background: var(--bg-tint);
+    }
+    h2.section-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .abstract-text {
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      text-align: justify;
+      line-height: 1.75;
+    }
+    .abstract-text p { margin: 0 0 14px; }
+    .abstract-text p:last-child { margin-bottom: 0; }
+
+    /* Cards & Controls */
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Booktabs-style academic tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    thead th {
+      text-align: left;
+      padding: 8px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td {
+      border-bottom: 2px solid var(--ink);
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-gray { background: #f3f4f6; color: #4b5563; }
+
+    /* Speedup bars */
+    .bar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+      margin-bottom: 20px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .bar-head span:first-child { font-weight: 600; color: var(--ink); }
+    .bar-head span:last-child { font-family: var(--mono); font-weight: 700; color: #b45309; white-space: nowrap; }
+    .bar-track {
+      height: 9px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-2 > * { min-width: 0; }
+    .grid-2 table thead th,
+    .grid-2 table tbody td {
+      padding: 7px 5px;
+    }
+    .grid-2 table {
+      font-size: 12px;
+    }
+    .grid-2 .num {
+      font-size: 11.5px;
+    }
+    .finding {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .finding-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .finding h3 {
+      font-size: 15px;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .finding p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Note callout */
+    .note-box {
+      background: var(--accent-warm-bg);
+      border: 1px solid var(--accent-warm-border);
+      border-left: 4px solid var(--accent-warm);
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 13px;
+      color: #78350f;
+      margin-top: 14px;
+    }
+
+    /* Gallery */
+    .figure-stage {
+      text-align: center;
+      padding: 12px 8px 4px;
+    }
+    .figure-stage img {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+    }
+    .figure-caption {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    /* Code & BibTeX */
+    .code-shell {
+      position: relative;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .code-shell pre { margin: 0; }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.2); color: #ffffff; }
+    .code-pane { display: none; }
+    .code-pane.active { display: block; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+    .code-shell code { background: transparent; padding: 0; color: inherit; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-tint);
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    footer p { margin: 4px 0; }
+    footer a { color: var(--ink-secondary); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .metric-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .bar-grid { grid-template-columns: 1fr; }
+      .paper-header { padding: 36px 0 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Minimal Academic Top Navigation -->
+<nav class="topnav" aria-label="Page navigation">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="#top">CANNRobo</a>
+    <div class="topnav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#ablation">SIMT vs. SIMD vs. Cube</a>
+      <a href="#results">Results</a>
+      <a href="#stage-ablation">Stage Ablation</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Paper Hero Header -->
+<header id="top" class="paper-header">
+  <div class="container">
+    <div class="venue-tag">Ascend 950PR · CANN 9.2 · FP32 · NPUGraph Zero-Fallback</div>
+    <h1 class="paper-title">CANNRobo: Zero-Fork Robotic Motion Planning for cuRobo V2 on Ascend NPUs</h1>
+    <div class="paper-authors">CANNRobo Contributors</div>
+    <div class="paper-affil">Ascend Embodied AI &amp; Motion Planning · Apache-2.0</div>
+
+    <!-- Academic Link Pills (GitHub, GitCode, arXiv [disabled], SIG Recipe, 中文) -->
+    <div class="link-pills">
+      <a class="pill" href="https://github.com/leedongkun30-arch/CANNRobo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+
+      <a class="pill" href="https://gitcode.com/leedongkun30-arch/CANNRobo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>GitCode</span>
+      </a>
+
+      <span class="pill pill-disabled" aria-disabled="true" title="arXiv preprint not yet published">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>arXiv</span>
+        <span class="pill-tag">Soon</span>
+      </span>
+
+      <a class="pill pill-secondary" href="https://gitcode.com/cann/cann-recipes-embodied-ai/merge_requests/293" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>CANN SIG Recipe</span>
+      </a>
+
+      <a class="pill pill-secondary" href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/README_zh.md" target="_blank" rel="noopener">
+        <span>中文 README</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Teaser Media + Headline Metrics -->
+<div class="teaser-wrap">
+  <div class="container">
+    <div class="teaser-frame">
+      <img src="assets/humanoid_g1/demo_g1_comparison.gif?v=3" alt="Unitree G1 whole-body motion planning on Ascend 950PR vs. upstream GB10 CUDA reference">
+    </div>
+    <p class="teaser-caption">
+      <strong>Figure 1.</strong> Calling <code>cannrobo.install("ascend")</code> runs unmodified <code>NVlabs/cuRobo V2</code> on Huawei Ascend 950PR NPUs with 100% zero-fallback NPUGraph execution (<code>42/42</code> on UR10e &amp; Franka, <code>38/38</code> on Dual-UR10e even with Triton physically blocked). Against fair-tiled Vector SIMD baselines (<code>vec8</code> for banded Cholesky, 1-wave <code>vec128</code> for 13L RNEA), 950PR Hardware SIMT achieves 1.84× to 4.05× on banded Cholesky and 1.41× to 1.63× on RNEA. Across 103 audited FP32 NPUGraph runs (0 eager fallbacks, 0 timed captures, 0 FP64 violations), Hybrid Ascend C (<code>C_v2</code>) beats Triton 3.6.0 on both Franka Panda (<strong>10.788 ms / 1.90×</strong> lossless <code>Stock-LBFGS+</code>; <strong>6.397 ms / 3.20×</strong> Wave-15, <code>5,153/5,180</code> certified, 0 rejections) and Unitree G1-49 (<strong>224.36 ms / 2.36×</strong>, lifting verified solves to <strong>22/24</strong> over Triton's <code>236.11 ms</code> / <code>21/24</code>).
+    </p>
+
+    <div class="metric-strip">
+      <div class="metric-box featured">
+        <div class="metric-num">3.20×</div>
+        <div class="metric-label">Franka Panda (Wave-15)</div>
+        <div class="metric-sub">6.40 vs. 20.47 ms · 1.90× Stock (10.79 ms)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">2.36×</div>
+        <div class="metric-label">Unitree G1-49 Hybrid AC</div>
+        <div class="metric-sub">224.4 vs. 528.4 ms · 22/24 (+1)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">35–42×</div>
+        <div class="metric-label">Zero-Triton TimeOpt</div>
+        <div class="metric-sub">UR10e · Franka · Dual-UR10e (0 fallbacks)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">18 / 27</div>
+        <div class="metric-label">Hybrid AC Gate + SIMT</div>
+        <div class="metric-sub">Beats Triton on Franka &amp; G1-49</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Abstract -->
+<section id="abstract" class="band tinted">
+  <div class="container">
+    <h2 class="section-title">Abstract</h2>
+    <div class="narrow abstract-text">
+      <p>
+        High-frequency robotic motion planners such as NVlabs/cuRobo V2 depend on warp-synchronous CUDA kernels, small-order banded Cholesky solvers, and kinematic tree recursions. Naive NPU ports hit host-side link loops, CPU fallbacks inside <code>torch.linalg.cholesky_ex</code>, and scalar-triggered host copies. On Ascend 950PR, those breaks leave 8 of 38 executors uncaptured and inflate planning latency.
+      </p>
+      <p>
+        <strong>CANNRobo</strong> is a zero-fork runtime and native Ascend C kernel suite that intercepts cuRobo V2 CUDA entrypoints at import time without modifying upstream source code. We benchmark all three Ascend 950PR execution units under identical FP32 NPUGraph replay: Hardware SIMT (<code>__simt_vf__</code>), fair-tiled portable Vector SIMD (<code>TILE=8</code> banded Cholesky and 1-wave 13-link <code>TILE=128</code> RNEA), and Cube Core (<code>Mmad</code>). Even after fixing Vector SIMD core under-utilization and multi-wave launch ceilings, Hardware SIMT avoids AoS-to-SoA UB transposes through single-cycle <code>WarpShflSync</code> (1.84× to 4.05× on banded Cholesky) and replaces ~38-op trigonometric polynomials with hardware <code>Sincos</code> (1.41× to 1.63× on 13L RNEA). Cube offloading slows down these small workloads by 13.8× to 36.7×, and FP16 Cube degrades Franka torque accuracy to <code>0.060-0.098 N·m</code>.
+      </p>
+      <p>
+        Paired with a hybrid gate of 27 pure-CANN hot-path kernels (18 default-active Ascend C kernels outperforming Triton 3.6.0 by 1.05× to 7.33× under NPUGraph—including a 4-warp SIMT self-collision kernel at <code>8.56×</code> over Vector and <code>1.13–1.19×</code> over Triton—plus 9 fallback-gated kernels for <code>PureCANN27</code> zero-Triton deployments), bitwise-exact L-BFGS fusion (1.154×, 0 flips), and prefix-sliced PRM collision checks, CANNRobo restores 100% zero-fallback NPUGraph capture across unseen robots (<code>42/42</code> on 6-DoF UR10e and 7-DoF Franka, <code>38/38</code> on 12-DoF Dual-UR10e with Triton physically blocked, delivering <code>35×–42×</code> TimeOpt+InvDyn speedup). Across 103 audited FP32 NPUGraph runs, Hybrid <code>C_v2</code> outperforms Triton 3.6.0 on both 7-DoF Franka Panda (<strong>10.788 ms / 1.90×</strong> lossless vs. <code>11.110 ms</code> Triton, 0 rejections; <strong>6.397 ms / 3.20×</strong> Wave-15, <code>5,153/5,180</code> certified; <code>PureCANN27</code> <code>11.34 / 6.79 ms</code>) and 49-DoF Unitree G1-49 (<strong>224.36 ms / 2.36×</strong> and <strong>22/24</strong> verified vs. Triton's <code>236.11 ms</code> / <code>21/24</code>; <code>PureCANN27</code> <code>263.51 ms</code>, <code>22/24</code>), alongside <strong>1.41× / 1.33×</strong> on 29-DoF Unitree G1-29 (<code>175.3 / 186.2 ms</code> vs. <code>247.4 ms</code> Control; <code>30/32</code> matched-attempt tasks within <code>0.17%</code>). Leave-one-out ablation across Stages 1–5 exposes a clear bottleneck shift: Stage 5 TimeOpt dominates 7-DoF Franka (<code>+83.6%</code> when disabled), whereas Stage 3 prefix-sliced PRM (<code>+39.9%</code>, or <code>+45.5%</code> with shared H4/S23) and Stage 5 dynamics/TimeOpt (<code>+34.6%</code>) dominate 49-DoF Unitree G1.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Zero-Fork Architecture -->
+<section id="architecture" class="band">
+  <div class="container">
+    <h2 class="section-title">Zero-Fork Architecture &amp; NPUGraph Adaptation</h2>
+    <p class="section-subtitle">
+      One call to <code>cannrobo.install("ascend")</code> routes unmodified cuRobo V2 stages across native Ascend C (SIMT default, portable Vector SIMD selectable), PyPTO-Pro, and NPUGraph replay.
+    </p>
+
+    <div class="panel">
+      <svg viewBox="0 0 880 185" width="100%" role="img" aria-label="CANNRobo zero-fork runtime dispatch architecture">
+        <rect x="10" y="28" width="180" height="128" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="100" y="55" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">Upstream cuRobo V2</text>
+        <text x="100" y="75" font-size="10.5" fill="#4b5563" text-anchor="middle">NVlabs/curobo 8991ec14</text>
+        <text x="100" y="96" font-size="10.5" fill="#4b5563" text-anchor="middle">Unmodified · Zero Fork</text>
+        <rect x="30" y="114" width="140" height="26" rx="6" fill="#e5e7eb"/>
+        <text x="100" y="131" font-size="10.5" font-weight="600" fill="#111827" text-anchor="middle" font-family="monospace">cannrobo.install()</text>
+
+        <path d="M192 92 L230 92" stroke="#6b7280" stroke-width="2"/>
+
+        <rect x="234" y="14" width="220" height="156" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="344" y="38" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">CANNRobo Dispatch Layer</text>
+        <rect x="250" y="50" width="188" height="32" rx="6" fill="#ffffff" stroke="#fbbf24"/>
+        <text x="344" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">950PR Hardware SIMT (Default)</text>
+        <rect x="250" y="90" width="188" height="30" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+        <text x="344" y="109" font-size="10.5" font-weight="600" fill="#374151" text-anchor="middle">Portable Vector SIMD (vec)</text>
+        <rect x="250" y="128" width="188" height="30" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+        <text x="344" y="147" font-size="10.5" font-weight="600" fill="#374151" text-anchor="middle">PyPTO-Pro / Torch / Metal</text>
+
+        <path d="M456 92 L494 92" stroke="#6b7280" stroke-width="2"/>
+
+        <rect x="498" y="14" width="184" height="156" rx="10" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+        <text x="590" y="40" font-size="12" font-weight="700" fill="#f9fafb" text-anchor="middle">Native Ascend C</text>
+        <text x="590" y="62" font-size="10.5" fill="#93c5fd" text-anchor="middle">bisheng -xasc · SHA-256 cache</text>
+        <text x="590" y="88" font-size="10.5" fill="#d1d5db" text-anchor="middle">• RNEA Forward (L≤58, D≤56)</text>
+        <text x="590" y="108" font-size="10.5" fill="#d1d5db" text-anchor="middle">• TimeOpt 32×4 Banded Chol</text>
+        <text x="590" y="128" font-size="10.5" fill="#d1d5db" text-anchor="middle">• B-Spline IRLS (K≤32, BW≤8)</text>
+        <text x="590" y="148" font-size="10.5" fill="#fbbf24" text-anchor="middle">• 27 Franka / G1 Hot-Path Kernels</text>
+
+        <path d="M684 92 L718 92" stroke="#6b7280" stroke-width="2"/>
+
+        <rect x="722" y="28" width="148" height="128" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+        <text x="796" y="56" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">NPUGraph Replay</text>
+        <text x="796" y="84" font-size="22" font-weight="800" fill="#059669" text-anchor="middle" font-family="monospace">38 / 38</text>
+        <text x="796" y="106" font-size="10.5" font-weight="600" fill="#065f46" text-anchor="middle">0 Capture Fallbacks</text>
+        <text x="796" y="128" font-size="10" fill="#059669" text-anchor="middle">0 Host Sync in Steady State</text>
+      </svg>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pipeline Stage</th>
+            <th>NPUGraph Capture Blocker</th>
+            <th>CANNRobo Device-Resident Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>RNEA Forward</strong></td>
+            <td>Python link traversal reading parent/joint maps per link</td>
+            <td>Pre-build topological tables at warmup; run two-pass Featherstone recursion in one Ascend C launch</td>
+          </tr>
+          <tr>
+            <td><strong>TimeOpt Solver</strong></td>
+            <td><code>torch.linalg.cholesky_ex</code> falls back to CPU</td>
+            <td>Factor 4-band 32-order lower band on device, reuse <code>L</code> &amp; <code>S</code> in corrector, emit per-lane <code>ok</code> flag</td>
+          </tr>
+          <tr>
+            <td><strong>B-Spline IRLS</strong></td>
+            <td>Post-factorization <code>bool(failed)</code> triggers host sync</td>
+            <td>Complete banded Cholesky with <code>max(diag, 1e-20)</code> clamp and triangular solves on device</td>
+          </tr>
+          <tr>
+            <td><strong>Line Search</strong></td>
+            <td>Python scalar left-shift triggers host-to-device copy</td>
+            <td>Generate step masks purely on device via <code>(torch.ones_like(step_idx) &lt;&lt; step_idx)[None, None]</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Execution Unit Ablation -->
+<section id="ablation" class="band tinted">
+  <div class="container">
+    <h2 class="section-title">Execution Unit Study: SIMT vs. Vector SIMD vs. Cube Core</h2>
+    <p class="section-subtitle">
+      Controlled side-by-side measurements on a single Ascend 950PR (CANN 9.2.0, FP32, HF32 off, 9–11 rounds × 50 synchronized NPUGraph replays, 0 fallbacks).
+    </p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Hardware SIMT Speedup over Portable Vector SIMD</h3>
+        <div class="tabs" id="ablation-tabs" role="tablist">
+          <button class="tab-btn active" data-filter="all" type="button">All Workloads</button>
+          <button class="tab-btn" data-filter="chol" type="button">Banded Cholesky</button>
+          <button class="tab-btn" data-filter="rnea" type="button">RNEA Dynamics</button>
+          <button class="tab-btn" data-filter="micro" type="button">6×6 Microbench</button>
+        </div>
+      </div>
+
+      <div class="bar-grid" id="simt-bars">
+        <div class="bar-item" data-cat="chol">
+          <div class="bar-head"><span>TimeOpt factor (B=32, 32×4 · fair T8)</span><span>4.05× (17.7 vs 71.6 µs)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="bar-item" data-cat="chol">
+          <div class="bar-head"><span>TimeOpt factor (B=128, 32×4 · fair T8)</span><span>3.29× (22.1 vs 72.7 µs)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:81%"></div></div>
+        </div>
+        <div class="bar-item" data-cat="chol">
+          <div class="bar-head"><span>TimeOpt factor (B=512, 32×4 · fair T8)</span><span>2.91× (48.9 vs 142.4 µs)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="bar-item" data-cat="chol">
+          <div class="bar-head"><span>IRLS B-spline fitter (96×28×8 · fair T8)</span><span>2.02× (43.4 vs 87.7 µs)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+        </div>
+        <div class="bar-item" data-cat="rnea">
+          <div class="bar-head"><span>Franka 13L RNEA k-only (N=32 · fair vec64)</span><span>1.63× (27.9 vs 45.4 µs)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+        </div>
+        <div class="bar-item" data-cat="rnea">
+          <div class="bar-head"><span>Franka 13L RNEA k-only (N=4096 · fair 1-wave vec128)</span><span>1.43× (33.7 vs 48.4 µs)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:35%"></div></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="ablation-table">
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>Shape</th>
+              <th class="num">SIMT (Default)</th>
+              <th class="num">Fair Vector (<code>B3</code>)</th>
+              <th class="num">Cube (FP32)</th>
+              <th class="num">SIMT / Fair Vec</th>
+              <th class="num">Max Err</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="chol">
+              <td><strong>TimeOpt <code>factor</code></strong></td>
+              <td><code>B=7 / 32 / 64</code></td>
+              <td class="num"><strong>16.8 / 17.7 / 19.0 µs</strong></td>
+              <td class="num">67.0 / 71.6 / 71.9 µs (<code>T8</code>)</td>
+              <td class="num"><span class="badge badge-red">2,153 µs</span></td>
+              <td class="num"><span class="badge badge-amber">3.79×–4.05×</span></td>
+              <td class="num">6.0e-8</td>
+            </tr>
+            <tr data-cat="chol">
+              <td><strong>TimeOpt <code>factor</code></strong></td>
+              <td><code>B=128 / 512</code></td>
+              <td class="num"><strong>22.1 / 48.9 µs</strong></td>
+              <td class="num">72.7 / 142.4 µs (<code>T8</code>)</td>
+              <td class="num"><span class="badge badge-red">2,499 µs</span></td>
+              <td class="num"><span class="badge badge-amber">3.29× / 2.91×</span></td>
+              <td class="num">1.2e-7</td>
+            </tr>
+            <tr data-cat="chol">
+              <td><strong>IRLS B-spline</strong></td>
+              <td><code>14×12 / 96×28 / 224×16</code></td>
+              <td class="num"><strong>15.1 / 43.4 / 20.0 µs</strong></td>
+              <td class="num">27.9 / 87.7 / 37.8 µs (<code>T8</code>)</td>
+              <td class="num">—</td>
+              <td class="num"><span class="badge badge-amber">1.84×–2.02×</span></td>
+              <td class="num">8.9e-8</td>
+            </tr>
+            <tr data-cat="rnea">
+              <td><strong>Franka RNEA (kernel)</strong></td>
+              <td><code>N=32 / 256 / 1024</code></td>
+              <td class="num"><strong>27.9 / 28.6 / 32.5 µs</strong></td>
+              <td class="num">45.4 / 45.4 / 45.9 µs (<code>vec64</code>)</td>
+              <td class="num"><span class="badge badge-red">1,713–3,089 µs</span></td>
+              <td class="num"><span class="badge badge-amber">1.41×–1.63×</span></td>
+              <td class="num">1.5e-5</td>
+            </tr>
+            <tr data-cat="rnea">
+              <td><strong>Franka RNEA (kernel)</strong></td>
+              <td><code>N=4096</code> (1 wave)</td>
+              <td class="num"><strong>33.7 µs</strong> (32 blks)</td>
+              <td class="num">48.4 µs (<code>vec128</code>, 32 blks)</td>
+              <td class="num"><span class="badge badge-red">3,089 µs</span></td>
+              <td class="num"><span class="badge badge-amber">1.43×</span></td>
+              <td class="num">1.5e-5</td>
+            </tr>
+            <tr data-cat="micro">
+              <td><strong>6×6 inertia microbench</strong></td>
+              <td><code>N=32..4096</code></td>
+              <td class="num">13.2–13.6 µs</td>
+              <td class="num">13.5–14.0 µs</td>
+              <td class="num">13.4–13.9 µs</td>
+              <td class="num"><span class="badge badge-gray">~13.5 µs floor</span></td>
+              <td class="num">1.9e-6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <strong>Baseline Fairness &amp; FP16 Cube Check:</strong> Naive <code>vec32</code> tiling drops core utilization to 4/56 cores at <code>B=128</code> (<code>176.2 µs</code>) and takes 3 waves on 13L RNEA at <code>N=4096</code> (<code>143.3 µs</code>), artificially inflating SIMT speedups to <code>7.98×</code> / <code>4.25×</code>. Above we compare against <strong>fair-tiled <code>vec8</code> and 1-wave <code>vec128</code></strong> (<code>0.0</code> diff vs. <code>vec32</code>). Separately, FP16 Cube degrades Franka RNEA torque error to <strong><code>0.060–0.098 N·m</code></strong> (~10,000× worse than FP32).
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="finding">
+        <div class="finding-kicker">Banded Cholesky</div>
+        <h3>Zero AoS↔SoA Transpose</h3>
+        <p>Vector SIMD transposes AoS inputs into SoA UB tiles using scalar <code>GetValue</code>/<code>SetValue</code> loops and <code>PipeBarrier&lt;PIPE_ALL&gt;</code>. 950PR SIMT keeps one row per warp lane in registers and exchanges pivots with single-cycle <code>WarpShflSync</code>.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-kicker">RNEA Dynamics</div>
+        <h3>Hardware <code>Sincos</code></h3>
+        <p>Even when Vector SIMD matches SIMT's 1-wave launch (13L <code>vec128</code>, 32 blocks at <code>N=4096</code>), single-op <code>AscendC::Simt::Sincos</code> beats the ~38-op SIMD trig polynomial by 1.41× to 1.63× across <code>N=32..4096</code>.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-kicker">Backend Selection</div>
+        <h3>Default <code>simt</code>, Portable <code>vec</code></h3>
+        <p><code>CANNROBO_ASCEND_AC_BACKEND=auto</code> picks <code>simt</code> on <code>dav-3510</code> and falls back to 248 KiB UB-self-contained <code>vec</code> on other chips or when RNEA uses <code>f_ext</code> / <code>save_for_backward=True</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- End-to-End Robot Results -->
+<section id="results" class="band">
+  <div class="container">
+    <h2 class="section-title">End-to-End Motion Planning Results</h2>
+    <p class="section-subtitle">
+      Evaluated across 7-DoF Franka Panda manipulation (pure-CANN core and 5,180-query integrated suite) and 29/49-DoF Unitree G1 whole-body humanoid planning.
+    </p>
+
+    <!-- Unitree G1 Table -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Unitree G1-29 &amp; G1-49 Whole-Body Planning (Same-Die NPU Control → Triton &amp; Hybrid Ascend C · 3× · FP32)</h3>
+        <span class="badge badge-green">0 Captures · 0 Eager · 0 FP64 Violations</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task / Arm</th>
+              <th class="num">NPU Ctrl (3×)</th>
+              <th class="num">Optimized Mean</th>
+              <th class="num">p50 / p95</th>
+              <th class="num">vs. Ctrl</th>
+              <th class="num">Replays</th>
+              <th class="num">Verified</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>G1-29</strong> (32 tasks · Arm B, Triton)</td>
+              <td class="num">247.44 ± 0.69 ms</td>
+              <td class="num"><strong>175.29 ± 0.47 ms</strong></td>
+              <td class="num">98.5 / 444.8 ms</td>
+              <td class="num"><span class="badge badge-amber">1.41×</span></td>
+              <td class="num">2,332 → 2,148</td>
+              <td class="num">18/32</td>
+            </tr>
+            <tr>
+              <td><strong>G1-29</strong> (32 tasks · <code>C_v2</code> / <code>PureCANN27</code>)</td>
+              <td class="num">247.44 ± 0.69 ms</td>
+              <td class="num"><strong>186.16</strong> / 208.36 ms</td>
+              <td class="num">120.6 / 443.7 ms</td>
+              <td class="num"><span class="badge badge-gray">1.33× / 1.19×</span></td>
+              <td class="num">2,211 / 2,195</td>
+              <td class="num">18/32</td>
+            </tr>
+            <tr>
+              <td><strong>G1-49</strong> (24 tasks · Arm B, Triton)</td>
+              <td class="num">528.39 ± 0.42 ms</td>
+              <td class="num">236.11 ± 0.66 ms</td>
+              <td class="num">55.6 / 924.0 ms</td>
+              <td class="num"><span class="badge badge-gray">2.24×</span></td>
+              <td class="num">5,317 → 3,399</td>
+              <td class="num">21/24</td>
+            </tr>
+            <tr>
+              <td><strong>G1-49</strong> (24 tasks · <strong><code>C_v2</code> Hybrid AC</strong>)</td>
+              <td class="num">528.39 ± 0.42 ms</td>
+              <td class="num"><strong>224.36 ± 1.52 ms</strong></td>
+              <td class="num"><strong>56.0 / 868.9 ms</strong></td>
+              <td class="num"><span class="badge badge-green">2.36×</span></td>
+              <td class="num">5,317 → 3,487</td>
+              <td class="num"><span class="badge badge-green">22/24 (+1)</span></td>
+            </tr>
+            <tr>
+              <td><strong>G1-49</strong> (24 tasks · <code>PureCANN27</code>)</td>
+              <td class="num">528.39 ± 0.42 ms</td>
+              <td class="num">263.51 ± 0.76 ms</td>
+              <td class="num">65.9 / 1,140.6 ms</td>
+              <td class="num"><span class="badge badge-amber">2.01×</span></td>
+              <td class="num">5,317 → 3,272</td>
+              <td class="num"><span class="badge badge-green">22/24 (+1)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-muted); margin:10px 0 0">
+        <strong>Matched-policy attribution:</strong> NPU Control already includes periodic floating-base Euler wrapping (<code>3.09 s</code> motion vs. <code>15.65 s</code> stock), 4→16 retry, and C++ graph loops. On G1-49, Hybrid <code>C_v2</code> runs 12 native Ascend C kernels live—including our 4-warp SIMT <code>g1_s23_opt40_ac</code> (<code>8.56×</code> over Vector, <code>1.13–1.19×</code> over Triton)—beating Triton B by <strong>−11.76 ms (−5.0%)</strong> while solving +1 additional task (<code>22/24</code> verified). On G1-29, <code>C_v2</code> matches Triton within <code>0.17%</code> across the <code>30/32</code> identical-attempt tasks (<code>181.69 vs. 181.38 ms</code>); 2 boundary tasks shift attempt counts under <code>1e-7</code> FP32 rounding. Unmodified upstream GB10 CUDA (<code>716.6 ms</code>, <code>16,519</code> replays) is omitted from speedup ratios because it lacks periodic wrapping and runs 3.11× more graph replays.
+      </p>
+    </div>
+
+    <!-- Interactive Figure Gallery -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Unitree G1 &amp; Cross-Robot Analysis Figures</h3>
+        <div class="tabs" id="gallery-tabs" role="tablist">
+          <button class="tab-btn active" data-src="assets/humanoid_g1/01_g1_speedup_summary.png" data-cap="Figure 2. Unitree G1-29 and G1-49 planning latency percentiles on Ascend 950PR (stock baseline vs. optimized)." type="button">Speedup Summary</button>
+          <button class="tab-btn" data-src="assets/humanoid_g1/02_g1_xray_breakdown.png" data-cap="Figure 3. Stage-by-stage latency breakdown across IK, PRM roadmap search, and trajectory optimization." type="button">X-Ray Breakdown</button>
+          <button class="tab-btn" data-src="assets/humanoid_g1/03_franka_vs_g1_generalization.png" data-cap="Figure 4. Within-workload planning speedups across 7-DoF Franka Panda and 29/49-DoF Unitree G1." type="button">Franka vs. G1</button>
+          <button class="tab-btn" data-src="assets/humanoid_g1/perf_waterfall_g1.png" data-cap="Figure 5. Incremental optimization waterfall for Unitree G1 on Ascend 950PR." type="button">Waterfall</button>
+        </div>
+      </div>
+      <div class="figure-stage">
+        <img id="gallery-img" src="assets/humanoid_g1/01_g1_speedup_summary.png" alt="Measured G1 benchmark figure">
+        <div id="gallery-cap" class="figure-caption">Figure 2. Unitree G1-29 and G1-49 planning latency percentiles on Ascend 950PR (stock baseline vs. optimized).</div>
+      </div>
+    </div>
+
+    <!-- Franka Panda Tables -->
+    <div class="grid-2">
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-head">
+          <h3 class="panel-title">Pure-CANN Capture Isolation (<code>repeat=3</code>, 950PR)</h3>
+          <span class="badge badge-green">38/38 Graph</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arm (<code>PYPTO=0</code>)</th>
+                <th class="num">Graph</th>
+                <th class="num"><code>timeopt</code></th>
+                <th class="num"><code>+invdyn</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Control (<code>AC=0</code>)</td>
+                <td class="num">30/38</td>
+                <td class="num">715.7 / 165.9</td>
+                <td class="num">730.2 / 178.0</td>
+              </tr>
+              <tr>
+                <td>Vec Eager (<code>cg=0</code>)</td>
+                <td class="num">Eager</td>
+                <td class="num">1,523 / 137.1</td>
+                <td class="num">1,478 / 129.6</td>
+              </tr>
+              <tr>
+                <td>SIMT Eager (<code>cg=0</code>)</td>
+                <td class="num">Eager</td>
+                <td class="num">1,457 / 141.0</td>
+                <td class="num">1,353 / 139.8</td>
+              </tr>
+              <tr>
+                <td><strong>Vec Graph</strong></td>
+                <td class="num"><span class="badge badge-green">38/38</span></td>
+                <td class="num"><strong>601.0 / 3.41</strong></td>
+                <td class="num"><strong>600.6 / 4.47</strong></td>
+              </tr>
+              <tr>
+                <td><strong>SIMT Graph</strong></td>
+                <td class="num"><span class="badge badge-green">38/38</span></td>
+                <td class="num"><strong>601.4 / 3.71</strong></td>
+                <td class="num"><strong>600.2 / 4.28</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:10px 0 0">Units: ms (<code>E2E median / timeopt_time_ms</code>). Eager isolation proves <strong>18–28%</strong> (<code>1.21–1.37×</code>) comes from op replacement and <strong>72–82%</strong> (<code>29–40×</code>) from NPUGraph capture restoration (<code>vec ≈ simt</code> E2E within 0.1%).</p>
+      </div>
+
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-head">
+          <h3 class="panel-title">Franka Integrated Suite (5,180 Queries × 3)</h3>
+          <span class="badge badge-amber">0 FP64 Rejections</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arm</th>
+                <th class="num">Mean</th>
+                <th class="num">p50 / p95</th>
+                <th class="num">Gain</th>
+                <th class="num">Pass</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A</strong> NPU Control</td>
+                <td class="num">20.47 ms</td>
+                <td class="num">6.72 / 42.10</td>
+                <td class="num">1.00×</td>
+                <td class="num">5,146</td>
+              </tr>
+              <tr>
+                <td><strong>B</strong> Triton (<code>Stock+</code>)</td>
+                <td class="num">11.11 ms</td>
+                <td class="num">2.40 / 29.04</td>
+                <td class="num"><span class="badge badge-gray">1.84×</span></td>
+                <td class="num">5,153</td>
+              </tr>
+              <tr>
+                <td><strong>C<sub>v2</sub></strong> Hybrid (<code>Stock+</code>)</td>
+                <td class="num"><strong>10.79 ms</strong></td>
+                <td class="num"><strong>2.32 / 28.73</strong></td>
+                <td class="num"><span class="badge badge-green">1.90×</span></td>
+                <td class="num">5,152</td>
+              </tr>
+              <tr>
+                <td><strong>C<sub>v2</sub></strong> Wave-15</td>
+                <td class="num"><strong>6.40 ms</strong></td>
+                <td class="num">2.36 / <strong>9.29</strong></td>
+                <td class="num"><span class="badge badge-amber">3.20×</span></td>
+                <td class="num"><strong>5,153</strong></td>
+              </tr>
+              <tr>
+                <td><strong>PureCANN27</strong> W15</td>
+                <td class="num"><strong>6.79 ms</strong></td>
+                <td class="num">2.33 / 9.63</td>
+                <td class="num"><span class="badge badge-gray">3.02×</span></td>
+                <td class="num"><strong>5,153</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Bitwise L-BFGS</strong></td>
+                <td class="num"><strong>4.24 ms</strong></td>
+                <td class="num">0.0 diff</td>
+                <td class="num"><span class="badge badge-gray">1.15×</span></td>
+                <td class="num">5,084</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:10px 0 0">
+          Pass counts out of <code>5,180</code> queries (0 &amp; 3 kg payloads; 799 MBM + 1,791 MpiNets each) on Ascend 950PR at 1,650 MHz (0 eager, 0 timed captures). Hybrid <code>C_v2</code> (14 AC live) beats Triton B by <strong>−0.322 ms (−2.9%)</strong> with <strong>0</strong> external verifier rejections; Wave-15 (<code>ci=15</code>) cuts planning to <strong>6.397 ± 0.068 ms</strong> (<code>3.20×</code>, <code>5,153/5,180</code> certified, 0 rejections) while trading trajectory duration. <code>PureCANN27</code> (all 27 AC forced ON) averages <code>11.34 ms</code> (<code>1.80×</code>) on <code>Stock+</code> and <code>6.79 ms</code> (<code>3.02×</code>, 0 rejections) on Wave-15.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stage 1-5 Leave-One-Out Ablation, Stage 4 3-Way, and 17/27 Hybrid Gate -->
+    <div class="panel" id="stage-ablation" style="margin-top:20px; margin-bottom:0; scroll-margin-top:64px">
+      <div class="panel-head">
+        <h3 class="panel-title">Stage 1–5 Ablation, 18/27 Hybrid Gate &amp; Cross-Robot Zero-Triton (103 Audited Runs)</h3>
+        <div class="tabs" id="stage-ablation-tabs" role="tablist">
+          <button class="tab-btn active" data-stage-pane="sp-loo" type="button">Stage 1–5 LOO</button>
+          <button class="tab-btn" data-stage-pane="sp-s4" type="button">Stage 4 3-Way</button>
+          <button class="tab-btn" data-stage-pane="sp-gate" type="button">18/27 AC Hybrid Gate</button>
+          <button class="tab-btn" data-stage-pane="sp-zt" type="button">Cross-Robot Zero-Triton</button>
+        </div>
+      </div>
+
+      <!-- Pane 1: Stage 1-5 Leave-One-Out -->
+      <div class="stage-pane" id="sp-loo">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ablated Stage (Disabled from Hybrid Arm C)</th>
+                <th class="num">Franka Mean (ms)</th>
+                <th class="num">Franka Δ vs. C</th>
+                <th class="num">G1-49 Mean (ms)</th>
+                <th class="num">G1-49 Δ vs. C</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arm C (Full Hybrid Baseline)</strong></td>
+                <td class="num"><strong>11.440 ± 0.033</strong></td>
+                <td class="num"><span class="badge badge-gray">0.0%</span></td>
+                <td class="num"><strong>238.322 ± 1.777</strong></td>
+                <td class="num"><span class="badge badge-gray">0.0%</span></td>
+              </tr>
+              <tr>
+                <td><strong>D (−Stage 1)</strong> Direct-Path C++ / Host Accel</td>
+                <td class="num">12.815 ± 0.033</td>
+                <td class="num"><span class="badge badge-amber">+1.375 ms (+12.0%)</span></td>
+                <td class="num">237.772 ± 1.342</td>
+                <td class="num">−0.550 ms (−0.2%)</td>
+              </tr>
+              <tr>
+                <td><strong>E (−Stage 2)</strong> Fused SeedIK / K12 / Pose T4</td>
+                <td class="num">13.110 ± 0.055</td>
+                <td class="num"><span class="badge badge-amber">+1.670 ms (+14.6%)</span></td>
+                <td class="num">239.516 ± 0.323</td>
+                <td class="num">+1.194 ms (+0.5%)</td>
+              </tr>
+              <tr>
+                <td><strong>F (−Stage 3)</strong> Prefix-Slice PRM / Octree / K9·K14a</td>
+                <td class="num">11.642 ± 0.046</td>
+                <td class="num">+0.202 ms (+1.8%)</td>
+                <td class="num"><strong>333.343 ± 0.816</strong></td>
+                <td class="num"><span class="badge badge-red">+95.02 ms (+39.9%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>F<sub>noh4</sub> (−Stage 3 + H4/S23)</strong> Full PRM + Self-Coll</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num"><strong>346.711 ± 1.704</strong></td>
+                <td class="num"><span class="badge badge-red">+108.39 ms (+45.5%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>G (−Stage 4)</strong> CHOMP / Dyn L-BFGS / Wrench / Hoist</td>
+                <td class="num">11.691 ± 0.028</td>
+                <td class="num">+0.251 ms (+2.2%)</td>
+                <td class="num">248.060 ± 0.598</td>
+                <td class="num"><span class="badge badge-amber">+9.738 ms (+4.1%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>H (−Stage 5)</strong> TimeOpt ac56 / 4-Lane / RNEA / K7–K13</td>
+                <td class="num"><strong>21.009 ± 0.021</strong></td>
+                <td class="num"><span class="badge badge-red">+9.569 ms (+83.6%)</span></td>
+                <td class="num"><strong>320.797 ± 1.116</strong></td>
+                <td class="num"><span class="badge badge-red">+82.48 ms (+34.6%)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Bottleneck Shift Across DoF Scales:</strong> On 7-DoF Franka (5,180 queries), Stage 5 TimeOpt dominates (<code>+83.6%</code>, p50 <code>4.02×</code> slower when disabled), followed by Stage 2 SeedIK (<code>+14.6%</code>) and Stage 1 C++ Direct-Path dispatch (<code>+12.0%</code>; isolated 2,590-world loading outside the E2E timer is <code>1.132 ms/world</code>). On 49-DoF Unitree G1-49 (674 spheres), the bottleneck shifts sharply to Stage 3 Prefix-Slice PRM (<code>+39.9%</code>, or <code>+45.5%</code> with shared H4/S23 self-collision; replays jump <code>3,487 → 5,442</code>) alongside Stage 5 RNEA/TimeOpt (<code>+34.6%</code>).
+        </div>
+      </div>
+
+      <!-- Pane 2: Stage 4 3-Way -->
+      <div class="stage-pane" id="sp-s4" style="display:none">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload (3× NPUGraph, FP32)</th>
+                <th class="num">Scalar AC (<code>9dd3d85</code>)</th>
+                <th class="num">Vector AC (<code>c43e0c2</code>)</th>
+                <th class="num">Triton 3.6</th>
+                <th class="num">Recovery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Franka CHOMP</strong> (<code>K4=1</code>, 5,180 q)</td>
+                <td class="num">14.27 ± 0.08 ms</td>
+                <td class="num"><strong>11.72 ± 0.04 ms</strong></td>
+                <td class="num">11.62 ± 0.02 ms</td>
+                <td class="num"><span class="badge badge-green">−2.55 ms (−17.9%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Unitree G1-49 Dyn L-BFGS</strong> (24 tasks)</td>
+                <td class="num">243.5 ± 2.2 ms (21/24)</td>
+                <td class="num"><strong>238.3 ± 1.8 ms (22/24)</strong></td>
+                <td class="num">237.3 ± 1.0 ms (22/24)</td>
+                <td class="num"><span class="badge badge-green">−5.21 ms (+1 pass)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:12px 0 0">
+          Rewriting the scalar global-memory Ascend C loops into UB-vectorized kernels eliminates the scalar penalty against Triton 3.6.0: Franka CHOMP recovers <code>2.550 ms (−17.9%)</code> to land within <code>0.9%</code> of Triton, while G1-49 Dynamic L-BFGS recovers <code>5.205 ms</code>, lifts verified solves from <code>21/24</code> to <code>22/24</code>, and edges out Triton across the 23 identical-attempt tasks (<code>225.05 vs. 225.67 ms</code>).
+        </p>
+      </div>
+
+      <!-- Pane 3: 17/27 Hybrid Gate -->
+      <div class="stage-pane" id="sp-gate" style="display:none">
+        <div class="bar-grid" style="margin-bottom:14px">
+          <div class="bar-item">
+            <div class="bar-head"><span><code>k14a_octree_prune</code> (Stage 3)</span><span>7.33× (5.27 vs 38.65 µs)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span><code>k7_chol_F16</code> (Stage 5)</span><span>3.24× (31.84 vs 103.11 µs)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:44%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span><code>g1_pose_h1_fused1d</code> (Stage 2/4)</span><span>2.65× (5.65 vs 14.95 µs)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:36%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span><code>lbfgs_fused1_dyn</code> (Stage 4)</span><span>1.81–2.05× (Vectorized UB)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span><code>k11_required_dt</code> (Stage 5)</span><span>1.82× (3.55 vs 6.47 µs)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span><code>g1_s23_opt40_ac</code> (4-warp SIMT, Stage 3)</span><span>1.13–1.19× vs Triton (8.56× vs Vec)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:22%"></div></div>
+          </div>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:0">
+          <strong>Hybrid Dispatch Gate (18 Default-Active / 9 Fallback-Gated):</strong> Standalone NPUGraph benchmarking across all 27 native Ascend C hot-path kernels enables <strong>18 winners (21 measured cases, 1.05×–7.33× over Triton 3.6.0, 0 regressions)</strong> by default—now including our 4-warp SIMT <code>g1_s23_opt40_ac</code> (<code>10.69 vs 12.08 µs</code> cb1, <code>13.25 vs 15.75 µs</code> cb0, 21/21 wins) alongside <code>k14c_l2_dist</code> (<code>1.65×</code>), <code>g1_cuboid_static_hoist</code> (<code>1.55×</code>), <code>k10_exact_obb</code> (<code>1.53×</code>), <code>g1_pose_soa_to_aos_t4</code> (<code>1.51×</code>), and <code>k5c</code> (<code>1.36×</code>). The remaining 9 kernels stay on Triton when available and activate automatically via <code>should_use_native_cann_fallback_only()</code> in zero-Triton containers (<code>PureCANN27</code>).
+        </p>
+      </div>
+
+      <!-- Pane 4: Cross-Robot Zero-Triton -->
+      <div class="stage-pane" id="sp-zt" style="display:none">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Robot (DoF)</th>
+                <th>Zero-Triton Mode</th>
+                <th class="num">Graph</th>
+                <th class="num">E2E (+invdyn)</th>
+                <th class="num">TimeOpt+ID</th>
+                <th class="num">Gain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>UR10e</strong> (6-DoF)</td>
+                <td><code>ac0</code> → <strong><code>ac1_simt</code></strong></td>
+                <td class="num">34→<span class="badge badge-green">42/42</span></td>
+                <td class="num">665→<strong>529 ms</strong></td>
+                <td class="num">178.2→<strong>4.66 ms</strong></td>
+                <td class="num"><span class="badge badge-green">38.2×</span></td>
+              </tr>
+              <tr>
+                <td><strong>Franka</strong> (7-DoF)</td>
+                <td><code>ac0</code> → <strong><code>ac1_simt</code></strong></td>
+                <td class="num">34→<span class="badge badge-green">42/42</span></td>
+                <td class="num">676→<strong>575 ms</strong></td>
+                <td class="num">157.2→<strong>4.47 ms</strong></td>
+                <td class="num"><span class="badge badge-green">35.2×</span></td>
+              </tr>
+              <tr>
+                <td><strong>Dual-UR10e</strong> (12-DoF)</td>
+                <td><code>ac0</code> → <strong><code>ac1_simt</code></strong></td>
+                <td class="num">30→<span class="badge badge-green">38/38</span></td>
+                <td class="num">1396→<strong>1275 ms</strong></td>
+                <td class="num">182.8→<strong>5.05 ms</strong></td>
+                <td class="num"><span class="badge badge-green">36.2×</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:12px 0 0">
+          Verified via unmodified upstream <code>NVlabs/cuRobo V2</code> + <code>cannrobo.install("ascend")</code> with <code>sys.modules["triton"] = None</code>, <code>CANNROBO_PYPTO=0</code>, FP32, <code>HF32=False</code>, <code>repeat=5</code> (zero robot-specific tuning). Every robot achieved <strong>0.0 m</strong> goal position error and eliminated all 8 pure-PyTorch NPUGraph capture fallbacks. Dual-UR10e reaches <code>41.7×</code> on <code>plan_pose_timeopt</code> (<code>178.95 → 4.29 ms</code>); portable <code>ac1_vec</code> achieves <code>42/42</code> / <code>38/38</code> capture and <code>34.5×–39.0×</code> TimeOpt+InvDyn speedup.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quickstart -->
+<section id="quickstart" class="band tinted">
+  <div class="container">
+    <h2 class="section-title">Quickstart &amp; Reproducibility</h2>
+    <p class="section-subtitle">
+      Pure-CANN verification requires zero PyPTO and zero Triton dependencies. Switch between hardware <code>simt</code> and portable <code>vec</code> via <code>CANNROBO_ASCEND_AC_BACKEND</code>.
+    </p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Commands</h3>
+        <div class="tabs" id="code-tabs" role="tablist">
+          <button class="tab-btn active" data-pane="pane-cann" type="button">Pure-CANN (Ascend 950PR)</button>
+          <button class="tab-btn" data-pane="pane-backend" type="button">Backend Switch (SIMT / Vec)</button>
+          <button class="tab-btn" data-pane="pane-py" type="button">Python API</button>
+        </div>
+      </div>
+
+      <div class="code-shell">
+        <button class="copy-btn" id="copy-quickstart" type="button">Copy</button>
+
+        <div class="code-pane active" id="pane-cann"><pre><code>source /usr/local/Ascend/ascend-toolkit/set_env.sh
+export ASCEND_RT_VISIBLE_DEVICES=0
+export CANNROBO_PYPTO=0
+export CANNROBO_ASCEND_AC=1
+export CANNROBO_ASCEND_AC_BACKEND=auto
+
+git clone https://github.com/leedongkun30-arch/CANNRobo.git
+git clone https://github.com/NVlabs/curobo.git curobo-upstream
+git -C curobo-upstream checkout --detach 8991ec140f1f03cca2725118575c857aa3aef70e
+python3 -m pip install -e ./curobo-upstream -e ./CANNRobo pytest
+
+cd CANNRobo
+PYTHONPATH=src:. pytest -q -rs tests/test_ascend_ac_dynamics.py tests/test_ascend_ac_banded_cholesky.py
+PYTHONPATH=src:../curobo-upstream python3 tools/bench.py \
+  --device npu --cuda-graph 1 --repeat 7 \
+  --workloads plan_pose_timeopt plan_pose_timeopt_invdyn</code></pre></div>
+
+        <div class="code-pane" id="pane-backend"><pre><code># Default on Ascend 950PR (dav-3510): Hardware SIMT (__simt_vf__ + WarpShflSync + Sincos)
+CANNROBO_ASCEND_AC_BACKEND=auto python3 tools/bench.py --device npu --cuda-graph 1 --repeat 7
+
+# Explicit Hardware SIMT (Ascend 950PR)
+CANNROBO_ASCEND_AC_BACKEND=simt python3 tools/bench.py --device npu --cuda-graph 1 --repeat 7
+
+# Portable Vector SIMD (cross-generation Ascend C, 248 KiB on-chip UB self-contained)
+CANNROBO_ASCEND_AC_BACKEND=vec  python3 tools/bench.py --device npu --cuda-graph 1 --repeat 7</code></pre></div>
+
+        <div class="code-pane" id="pane-py"><pre><code>import cannrobo
+
+# Intercepts upstream NVlabs/curobo CUDA entrypoints at runtime ("ascend" | "mps" | "cpu")
+cannrobo.install("ascend")
+
+from cannrobo.kinematics import Kinematics
+from cannrobo.ik import InverseKinematics
+from cannrobo.motion_planner import MotionPlanner</code></pre></div>
+      </div>
+
+      <p style="font-size:13px; color:var(--ink-muted); margin:14px 0 0">
+        Machine-readable receipts &amp; notes:
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/stage_ablation_950pr.md" target="_blank" rel="noopener">Stage 1–5 Ablation Report</a> ·
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/assets/ablation_950pr/stage_ablation_summary.json" target="_blank" rel="noopener">stage_ablation_summary.json</a> ·
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/execution_unit_ablation.md" target="_blank" rel="noopener">Execution Unit Ablation</a> ·
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/assets/ablation_950pr/exp2_simt_vs_fair_vec.json" target="_blank" rel="noopener">exp2_simt_vs_fair_vec.json</a> ·
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/assets/ablation_950pr/exp3_npugraph_capture_isolation.json" target="_blank" rel="noopener">exp3_npugraph_capture_isolation.json</a> ·
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/lbfgs_bitexact_kernel_opt.md" target="_blank" rel="noopener">Bitwise-Exact L-BFGS</a> ·
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/phase9_950pr_optimization.md" target="_blank" rel="noopener">Franka 5,180-Query Suite</a> ·
+        <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/docs/humanoid_g1_950pr_optimization.md" target="_blank" rel="noopener">Unitree G1 Whole-Body</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section id="bibtex" class="band">
+  <div class="container">
+    <h2 class="section-title">BibTeX</h2>
+    <div class="narrow">
+      <div class="code-shell">
+        <button class="copy-btn" id="copy-bib" type="button">Copy</button>
+        <pre><code id="bib-text">@software{cannrobo2026,
+  title   = {CANNRobo: Zero-Fork Robotic Motion Planning for cuRobo V2 on Ascend NPUs},
+  author  = {CANNRobo Contributors},
+  year    = {2026},
+  url     = {https://github.com/leedongkun30-arch/CANNRobo},
+  license = {Apache-2.0}
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>CANNRobo</strong> · Licensed under <strong>Apache-2.0</strong>. Portions adapted from NVlabs/cuRobo retain Copyright (c) 2023–2026 NVIDIA CORPORATION &amp; AFFILIATES.</p>
+    <p>
+      <a href="https://github.com/leedongkun30-arch/CANNRobo" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://gitcode.com/leedongkun30-arch/CANNRobo" target="_blank" rel="noopener">GitCode</a> ·
+      <a href="https://gitcode.com/cann/cann-recipes-embodied-ai/merge_requests/293" target="_blank" rel="noopener">CANN SIG Recipe #293</a> ·
+      <a href="https://github.com/leedongkun30-arch/CANNRobo/blob/main/README_zh.md" target="_blank" rel="noopener">中文 README</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('#ablation-tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#ablation-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('#ablation-table tbody tr').forEach(row => {
+        row.style.display = (filter === 'all' || row.dataset.cat === filter) ? '' : 'none';
+      });
+      document.querySelectorAll('#simt-bars .bar-item').forEach(bar => {
+        bar.style.display = (filter === 'all' || bar.dataset.cat === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('#gallery-tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#gallery-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('gallery-img').src = btn.dataset.src;
+      document.getElementById('gallery-cap').textContent = btn.dataset.cap;
+    });
+  });
+
+  document.querySelectorAll('#stage-ablation-tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#stage-ablation-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.stage-pane').forEach(p => { p.style.display = 'none'; });
+      document.getElementById(btn.dataset.stagePane).style.display = 'block';
+    });
+  });
+
+  document.querySelectorAll('#code-tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#code-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.code-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(btn.dataset.pane).classList.add('active');
+    });
+  });
+
+  function wireCopy(btnId, getText) {
+    const btn = document.getElementById(btnId);
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(getText()).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    });
+  }
+  wireCopy('copy-quickstart', () => document.querySelector('.code-pane.active code').textContent);
+  wireCopy('copy-bib', () => document.getElementById('bib-text').textContent);
+</script>
+</body>
+</html>
